@@ -5,47 +5,62 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#15231f" />
     <link rel="icon" href="data:," />
-    <title>Afterlight · Campground</title>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BXmoDIg4.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BkAAP9sN.css">
+    <title>Here We Go Again</title>
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-MupkNEat.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-Ct5AOwNc.css">
   </head>
   <body>
     <main>
       <canvas
         id="world"
         tabindex="0"
-        aria-label="Afterlight game view"
+        aria-label="Here We Go Again game view"
       ></canvas>
       <div class="vignette"></div>
       <div id="portal-passage" aria-hidden="true"></div>
-      <section id="cover">
-        <div class="cover-inner">
-          <div class="menu-cover-copy">
-            <div class="eyebrow">G + C &nbsp; / &nbsp; AFTERLIGHT</div>
-            <h1>Above the<br />falls<span>.</span></h1>
-            <p>
-              Start in last year’s campsite. Find the portal gun, then follow
-              Grayson’s photograph to the lake.
-            </p>
+      <section id="cover" aria-label="Game menu">
+        <div class="title-screen">
+          <h1>Here We Go <span>Again</span></h1>
+          <div class="title-actions arcade-frame">
+            <button id="begin" class="primary-action" disabled>Preparing camp…</button>
+            <button id="show-chapters" disabled>Chapters</button>
           </div>
-          <div class="start-options">
-            <button id="begin" data-chapter="campground" disabled>Preparing camp…</button>
-            <div id="chapter-starts">
-              <button data-start="campground" hidden disabled>Start from the beginning</button>
-              <button id="begin-hike" data-start="hike" disabled>First game · The Hike Back</button>
-              <button id="begin-race" data-start="race" disabled>Race home</button>
-              <button data-start="smush" disabled>Smush’s hallway</button>
-            </div>
+          <p id="menu-error" role="alert" hidden></p>
+          <details id="test-starts" hidden>
+            <summary>Test a checkpoint</summary>
             <form id="checkpoint-start">
-              <label for="checkpoint-choice">Test a checkpoint</label>
-              <div>
-                <select id="checkpoint-choice" disabled></select>
-                <button type="submit" disabled>Start</button>
-              </div>
+              <select id="checkpoint-choice" aria-label="Checkpoint" disabled></select>
+              <button type="submit" disabled>Start</button>
             </form>
-          </div>
+          </details>
         </div>
+        <section id="chapter-select" aria-labelledby="chapters-title" hidden>
+          <header><div><h2 id="chapters-title">Chapters</h2><p>Find chapter passwords as you play.</p></div>
+            <button id="menu-back">← Main menu</button>
+          </header>
+          <div id="chapter-grid"></div>
+          <template id="chapter-card">
+            <button class="chapter-card arcade-frame" type="button">
+              <span class="chapter-art"></span><span class="chapter-lock"><i aria-hidden="true"></i><span></span></span>
+              <span class="chapter-caption"><small></small><b></b></span>
+              <span class="chapter-action" aria-hidden="true"><span></span><span>→</span></span>
+            </button>
+          </template>
+        </section>
+        <dialog id="unlock-dialog" class="arcade-frame" aria-labelledby="unlock-title">
+          <header><small>Locked chapter</small><h2 id="unlock-title"></h2></header>
+          <form id="chapter-password-form">
+            <label for="chapter-password">Chapter password</label>
+            <input id="chapter-password" type="text" placeholder="Enter password" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="password-error" required>
+            <p id="password-error" role="alert" hidden>That password doesn’t match this chapter.</p>
+            <div><button class="primary-action" type="submit">Unlock chapter →</button>
+              <button type="button" id="cancel-password">Cancel</button></div>
+          </form>
+        </dialog>
       </section>
+      <div id="camp-title" class="chapter-intro arcade-frame" hidden>
+        <small>Prologue</small><h2>The Camp</h2>
+      </div>
       <section id="hud" hidden>
         <div class="chapter">
           <small id="place"></small>
@@ -98,9 +113,10 @@
         </aside>
       </section>
       <section id="smush-ui" hidden aria-label="Smush’s hallway">
+        <p id="smush-password" class="scene-password arcade-frame" hidden>Password: <b data-password-for="smush"></b></p>
         <div id="smush-play">
           <header class="smush-card smush-heading">
-            <span class="smush-tag">Afterlight / Smush</span>
+            <span class="smush-tag">Smush on the Loose</span>
             <div><h2 id="smush-objective">Bring five gifts home</h2><b id="smush-count" aria-label="Gifts collected">0 / 5</b></div>
             <p id="smush-tutorial">Smush runs straight and waits at walls. Tap a turn before the corner or when she stops.</p>
             <span id="smush-boost" hidden>
@@ -119,11 +135,11 @@
           </aside>
         </div>
         <aside id="smush-outcome" class="smush-card" hidden role="dialog" aria-labelledby="smush-result">
-          <span class="smush-tag">Afterlight / Smush</span><h2 id="smush-result"></h2>
+          <span class="smush-tag">Smush on the Loose</span><h2 id="smush-result"></h2>
           <p id="smush-ending"></p><button id="smush-retry" type="button">Try again</button>
         </aside>
       </section>
-      <section id="race-ui" hidden aria-label="Race home">
+      <section id="race-ui" hidden aria-label="My Taillights Say Hola">
         <aside class="race-instruments" aria-label="Navigation">
           <div class="race-heading"><strong id="race-turn" aria-hidden="true">↑</strong><div><b id="race-guidance">Continue ahead</b><span id="race-next"></span></div></div>
           <div id="race-lanes" hidden></div>
@@ -182,13 +198,14 @@
           <div class="pickup-caption" role="status" aria-atomic="true"><strong></strong><span></span></div>
         </div>
         <div id="power-feedback" aria-hidden="true" hidden></div>
+        <p id="race-password" class="scene-password arcade-frame" hidden>Password: <b data-password-for="race"></b></p>
         <div id="race-message" role="status"></div>
         <aside id="wreck-verdict" role="status" hidden>
           <span class="wreck-stripes" aria-hidden="true"></span>
           <div><span class="wreck-classification">Did not finish</span><strong>Wagon totaled</strong></div>
         </aside>
         <section id="race-result" aria-labelledby="finish-title" hidden>
-          <header><span class="finish-checks" aria-hidden="true"></span><span>Race home</span></header>
+          <header><span class="finish-checks" aria-hidden="true"></span><span>My Taillights Say Hola</span></header>
           <h2 id="finish-title" aria-live="polite"></h2>
           <table aria-label="Finish order and race times">
             <thead><tr><th scope="col">Place</th><th scope="col">Driver</th><th scope="col">Time</th></tr></thead>
@@ -238,6 +255,7 @@
           <div class="menu-talk-copy">
             <small id="speaker"></small>
             <p id="line"></p>
+            <p id="note-password" hidden>Password: <b data-password-for="hike"></b></p>
           </div>
           <div id="answers"></div>
         </div>
