@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#15231f" />
     <link rel="icon" href="data:," />
     <title>Here We Go Again</title>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BaNerohU.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-C2Q5fz1y.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BEEMnx9W.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-D7NBmiHH.css">
   </head>
   <body>
     <main>
@@ -58,11 +58,8 @@
           </form>
         </dialog>
       </section>
-      <div id="camp-title" class="chapter-intro arcade-frame" hidden>
-        <small>Prologue</small><h2>The Camp</h2>
-      </div>
       <section id="hud" hidden>
-        <div class="chapter">
+        <div class="chapter" id="exploration-objective" hidden>
           <small id="place"></small>
           <h2 id="objective"></h2>
           <p id="note"></p>
@@ -72,12 +69,13 @@
         </div>
         <div class="dot"></div>
         <div class="exploration-guide">
+          <div id="camp-dialogue" role="status" hidden><b>Ceci</b> <span id="camp-line"></span></div>
           <div id="prompt" role="status"></div>
-          <div class="bearing" aria-label="Direction to next landmark">
+          <div class="bearing" id="landmark-bearing" aria-label="Direction to next landmark" hidden>
             <span id="arrow">↑</span><span id="landmark"></span><b id="distance"></b>
           </div>
           <div class="controls key-strip" aria-label="Current controls">
-            <span id="walk-controls" class="key-group"><span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span></span>
+            <span id="walk-controls" class="key-group"><span><kbd>WASD</kbd> Move</span><span id="jump-hint" hidden><kbd>Space</kbd> Jump</span></span>
             <span id="swim-controls" class="key-group" hidden><span><kbd>WASD</kbd> Swim</span></span>
             <span id="canoe-controls" class="key-group" hidden><span><kbd>W</kbd> Paddle</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake / reverse</span><span><kbd>Space</kbd> Swim</span></span>
             <span><kbd>Mouse</kbd> Look</span>
@@ -97,6 +95,7 @@
             aria-label="Trail map showing your location"
           ></canvas
           ><span id="map-caption"></span>
+          <span id="note-password" hidden>Password: <b data-password-for="hike"></b></span>
         </aside>
         <aside id="conditions" hidden>
           <span id="light-label">DAYLIGHT LEFT</span
@@ -109,17 +108,16 @@
         <p id="smush-password" class="scene-password arcade-frame" hidden>Password: <b data-password-for="smush"></b></p>
         <div id="smush-play">
           <div id="smush-sidebar">
-            <header class="smush-card smush-heading">
-              <span class="smush-tag">Smush on the Loose</span>
-              <div><h2 id="smush-objective">Bring five gifts home</h2><b id="smush-count" aria-label="Gifts collected">0 / 5</b></div>
-              <p id="smush-tutorial">Tap the direction you want to go. Smush keeps running, so you can choose her next turn before the corner.</p>
-              <span id="smush-boost" hidden>
-                <svg viewBox="0 0 24 16" aria-hidden="true"><path d="M1 3 7 6Q14-2 23 8 15 18 7 10L1 13Z"/><circle cx="17" cy="7" r="1.2" fill="#302715"/></svg>
-                Quick paws <progress id="smush-boost-time" value="0" aria-label="Fish boost time remaining"></progress>
-              </span>
+            <header class="smush-inventory" aria-labelledby="smush-gifts-title">
+              <div class="smush-inventory-title">
+                <h2 id="smush-gifts-title">Gifts collected</h2>
+                <output id="smush-count" aria-label="Gifts collected" aria-live="polite">0 / 5</output>
+              </div>
+              <ol id="smush-gift-slots" aria-label="Collected gifts in pickup order"></ol>
             </header>
             <div class="smush-map-space">
-              <aside id="smush-maze" class="smush-card" aria-label="Hallway navigation">
+              <aside id="smush-maze" class="smush-card" aria-labelledby="smush-map-title">
+                <h2 id="smush-map-title">Kitty senses map:</h2>
                 <canvas width="704" height="704" id="smush-plan" role="img" aria-label="Full maze with Smush, Grayson (G), Ceci (C), gifts, fish treats and home"></canvas>
               </aside>
             </div>
@@ -251,6 +249,54 @@
           </div>
         </div>
       </section>
+      <dialog id="chapter-intro">
+        <section class="intro-stage hike" data-intro="hike" hidden>
+          <header class="scene-title"><p class="chapter-number">Chapter 1</p><h2 id="intro-title-hike">Ridiculous Night Vision</h2></header>
+          <div class="menu-panel note-paper">
+            <div class="intro-content">
+              <p class="note-body">Took Ebo with me to check the map. You were sleeping like a rock.<br>Come find us so we get home before it gets dark. There are coyotes in this area!!!</p>
+              <p class="note-from">C.</p>
+              <p class="note-action">Follow Ceci’s pin on the map.</p>
+            </div>
+            <footer class="menu-footer">
+              <div class="menu-controls" aria-label="Hike controls">
+                <span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span>
+                <span><kbd class="blue-portal">Q</kbd> Blue portal</span><span><kbd class="amber-portal">E</kbd> Amber portal</span>
+              </div>
+              <button type="button" class="play-menu">Find Ceci and Ebo <kbd aria-hidden="true">↵</kbd></button>
+            </footer>
+          </div>
+        </section>
+        <section class="intro-stage race" data-intro="race" hidden>
+          <header class="scene-title"><p class="chapter-number">Chapter 2</p><h2 id="intro-title-race">My Taillights Say Hola</h2></header>
+          <div class="menu-panel race-panel">
+            <div class="intro-content">
+              <p class="mission"><strong>Dare to race Ceci's super cool new 2027 Corolla?</strong></p>
+              <p class="mission">Grab power-ups and watch out for traffic.<br>Good luck, you'll need it!</p>
+            </div>
+            <footer class="menu-footer">
+              <div class="menu-controls" aria-label="Driving controls"><span><kbd>WASD</kbd> Drive</span><span><kbd>Space</kbd> Drift</span><span><kbd>F</kbd> Use power</span></div>
+              <button type="button" class="play-menu">Start countdown <kbd aria-hidden="true">↵</kbd></button>
+            </footer>
+          </div>
+        </section>
+        <section class="intro-stage smush" data-intro="smush" hidden>
+          <header class="scene-title"><p class="chapter-number">Chapter 3</p><h2 id="intro-title-smush">Smush on the Loose</h2></header>
+          <div class="menu-panel gift-panel">
+            <div class="intro-content">
+              <div class="gift-count"><b>Gifts to bring home</b><span>0 / 5</span></div>
+              <div class="gift-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <p class="mission">Smush, you just escaped the apartment in a panic.</p>
+              <p class="mission">Better bring some gifts for Grayson to forgive you. The building's hallway is full of precious gifts.</p>
+              <p class="mission">Pick up 5 and use boxes and benches to hide from nosy neighbors.</p>
+            </div>
+            <footer class="menu-footer">
+              <div class="menu-controls" aria-label="Smush controls"><span><kbd>↑ ↓ ← →</kbd> Steer</span><span><kbd>Space</kbd> Jump</span><span><kbd>F</kbd> Hide</span></div>
+              <button type="button" class="play-menu">Play as Smush <kbd aria-hidden="true">↵</kbd></button>
+            </footer>
+          </div>
+        </section>
+      </dialog>
       <div id="eyelids" hidden></div>
       <section
         id="hike-talk"
@@ -263,7 +309,6 @@
           <div class="menu-talk-copy">
             <small id="speaker"></small>
             <p id="line"></p>
-            <p id="note-password" hidden>Password: <b data-password-for="hike"></b></p>
           </div>
           <div id="answers"></div>
         </div>
