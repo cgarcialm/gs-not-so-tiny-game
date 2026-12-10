@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#15231f" />
     <link rel="icon" href="data:," />
     <title>Here We Go Again</title>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BEEMnx9W.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-D7NBmiHH.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BfLhhe8Y.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-C0flkuo0.css">
   </head>
   <body>
     <main>
@@ -245,7 +245,7 @@
             <span><kbd data-action="handbrake">Space</kbd><b>Drift</b></span>
           </div>
           <div id="walking-controls" class="key-strip" aria-label="Walking controls" hidden>
-            <span><kbd>WASD</kbd> Walk</span><span><kbd>Mouse</kbd> Look</span><span id="home-interact" hidden><kbd>F</kbd> Interact</span>
+            <span><kbd>WASD</kbd> Walk</span><span><kbd>Mouse</kbd> Look</span><span id="home-interact" hidden><kbd>F</kbd> <span id="home-interact-label">Interact</span></span>
           </div>
         </div>
       </section>
@@ -317,13 +317,19 @@
         <img id="print" alt="" />
         <figcaption id="caption"></figcaption>
       </figure>
-      <button id="sound" type="button" aria-label="Music" aria-pressed="false" title="Toggle music">
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M13 17V4c1 3 4 3 6 5"/><ellipse cx="9.5" cy="18" rx="3.5" ry="2.6" fill="currentColor"/>
-          <path class="music-slash" d="m3 3 18 18"/>
-        </svg>
-        <span id="sound-label">Music off</span>
-      </button>
+      <div id="corner-controls">
+        <div id="card-counter">
+          <span class="card-icon" aria-hidden="true"><i data-piece="hike"></i><i data-piece="race"></i><i data-piece="smush"></i></span>
+          <output aria-label="Card pieces collected" aria-live="polite">0 / 3</output>
+        </div>
+        <button id="sound" type="button" aria-label="Music" aria-pressed="false" title="Toggle music">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 17V4c1 3 4 3 6 5"/><ellipse cx="9.5" cy="18" rx="3.5" ry="2.6" fill="currentColor"/>
+            <path class="music-slash" d="m3 3 18 18"/>
+          </svg>
+          <span id="sound-label">Music off</span>
+        </button>
+      </div>
     </main>
     <audio id="music" src="/gs-not-so-tiny-game/skyline-echoes.mp3" preload="none" loop></audio>
   </body>
