@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#15231f" />
     <link rel="icon" href="data:," />
     <title>Here We Go Again</title>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-D4gFlnNG.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-D1DVlHYh.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BaNerohU.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-C2Q5fz1y.css">
   </head>
   <body>
     <main>
@@ -138,9 +138,9 @@
         </aside>
       </section>
       <section id="race-ui" hidden aria-label="My Taillights Say Hola">
-        <div id="race-condition" role="meter" aria-label="Shaggin’ Waggon health" aria-valuemin="0" aria-valuemax="100">
-          <div class="health-label"><b>Wagon health</b><span id="wagon-status"></span></div>
-          <div class="health-track"><i></i></div>
+        <div id="race-condition" role="meter" aria-label="SHGNWGN health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="health-label"><b>SHGNWGN health</b><span class="health-condition"><span class="health-warning" aria-hidden="true">!</span><span id="wagon-status"></span></span></div>
+          <div class="health-track" aria-hidden="true"><i></i><span class="health-loss"></span><span class="health-gain"></span></div>
         </div>
         <aside class="race-instruments" aria-label="GPS guidance">
           <strong id="race-turn" aria-hidden="true">↑</strong>
@@ -175,7 +175,7 @@
                 <span id="race-gap"></span>
               </div>
             </div>
-            <svg id="course-map" viewBox="0 0 260 70" role="img" aria-label="Whole course from left to right. Blue follows Cedar Run Road. Gray shows the tunnel, highway and ramps. Amber marks the fallen-sign jump. G is Grayson, C is Ceci.">
+            <svg id="course-map" viewBox="0 20 244 39" role="img" aria-label="Whole course from left to right. Blue follows Cedar Run Road. Gray shows the tunnel, highway and ramps. Amber marks the fallen-sign jump. G is Grayson, C is Ceci.">
               <path class="course-branches"/><path class="course-alternates"/><path class="course-road"/>
               <path class="course-jump" d="M-2 2l2-4 2 4" fill="none" stroke="#ffbd58" stroke-width="2"><title>Fallen-sign jump</title></path>
               <g class="course-finish"><path d="M0 1v-10h9v6H0" fill="#eef6ed" stroke="#122725" stroke-width="1"/><path d="M1-9h2.5v2.5H1zm5 0h2.5v2.5H6zm-2.5 2.5H6V-4H3.5z" fill="#283733"/></g>
@@ -185,7 +185,7 @@
             <p id="finish-hint" role="status" hidden></p>
           </aside>
           <aside id="race-power" aria-label="Race power" hidden>
-            <div class="power-emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><use id="power-icon"/></svg></div>
+            <div class="power-emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><use id="power-icon"/></svg><kbd class="power-key">F</kbd></div>
             <div class="power-caption"><b id="power-name"></b><span id="power-action"></span>
               <span id="power-queued" hidden><svg aria-hidden="true" viewBox="0 0 64 64"><use/></svg><span></span></span>
             </div>
@@ -196,15 +196,18 @@
           <defs>
             <symbol id="icon-boost" viewBox="0 0 64 64"><path d="M38 4 12 36h17l-3 24 26-35H35z"/></symbol>
             <symbol id="icon-grip" viewBox="0 0 64 64"><path transform="rotate(22 32 32)" d="M15 7h15v10l-15-7zm0 9 15 7v9l-15-7zm0 15 15 7v9l-15-7zm0 15 15 7v5H15zm34-39H34v10l15-7zm0 9-15 7v9l15-7zm0 15-15 7v9l15-7zm0 15-15 7v5h15z"/></symbol>
-            <symbol id="icon-repair" viewBox="0 0 64 64"><path fill-rule="evenodd" d="M55 9a16 16 0 0 1-19 21L16 53a6 6 0 1 1-9-8l23-21A16 16 0 0 1 49 5L38 16l8 8zM13 46a2.5 2.5 0 1 0 .01 5 2.5 2.5 0 0 0-.01-5"/></symbol>
           </defs>
         </svg>
         <div id="pickup-flight" hidden>
           <svg viewBox="0 0 64 64" aria-hidden="true"><use/></svg>
-          <div class="pickup-caption" role="status" aria-atomic="true"><strong></strong><span></span></div>
+          <div class="pickup-caption" role="status" aria-atomic="true"><strong></strong><span></span><small class="pickup-use">Press <kbd>F</kbd> to use</small></div>
         </div>
         <div id="power-feedback" aria-hidden="true" hidden></div>
         <p id="race-password" class="scene-password arcade-frame" hidden>Password: <b data-password-for="race"></b></p>
+        <div id="race-start" hidden>
+          <div class="start-lamps" aria-hidden="true"><i></i><i></i><i></i></div>
+          <strong class="start-call" role="status"></strong>
+        </div>
         <div id="race-message" role="status"></div>
         <aside id="wreck-verdict" role="status" hidden>
           <span class="wreck-stripes" aria-hidden="true"></span>
