@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#15231f" />
     <link rel="icon" href="data:," />
     <title>Here We Go Again</title>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DsbfpZb3.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BCi3oycT.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-Dfj90rIO.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-B4jVkABm.css">
   </head>
   <body>
     <main>
@@ -85,7 +85,7 @@
             <span id="interact-hint" hidden><kbd>F</kbd> Interact</span>
             <span id="blue-hint" hidden><kbd>Q</kbd> Blue</span>
             <span id="amber-hint" hidden><kbd>E</kbd> Amber</span>
-            <span id="lamp-hint" hidden><kbd>H</kbd> Headlamp</span>
+            <span id="lamp-hint" hidden><kbd>L</kbd> Headlamp</span>
           </div>
         </div>
       </section>
@@ -134,8 +134,7 @@
           </div>
         </div>
         <aside id="smush-outcome" class="smush-card" hidden role="dialog" aria-labelledby="smush-result">
-          <span class="smush-tag">Smush on the Loose</span><h2 id="smush-result"></h2>
-          <p id="smush-ending"></p><button id="smush-retry" type="button">Try again</button>
+          <div><h2 id="smush-result"></h2><p id="smush-ending"></p></div><button id="smush-retry" type="button">Try again</button>
         </aside>
       </section>
       <section id="race-ui" hidden aria-label="My Taillights Say Hola">
@@ -225,7 +224,6 @@
           <blockquote></blockquote>
           <div class="menu-actions">
             <button type="button" id="finish-continue"><kbd>Enter</kbd> <span>Step outside</span></button>
-            <a id="race-again" href="?start=race" hidden>Race again</a>
           </div>
         </section>
         <div id="race-controls">
@@ -258,13 +256,14 @@
           <div class="menu-panel note-paper">
             <div class="intro-content">
               <p class="note-body">Took Ebo with me to check the map. You were sleeping like a rock.<br>Come find us so we get home before it gets dark. There are coyotes in this area!!!</p>
-              <p class="note-from">C.</p>
+              <p class="note-from">Love you, C.</p>
               <p class="note-action">Follow Ceci’s pin on the map.</p>
             </div>
             <footer class="menu-footer">
               <div class="menu-controls" aria-label="Hike controls">
                 <span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span>
-                <span><kbd class="blue-portal">Q</kbd> Blue portal</span><span><kbd class="amber-portal">E</kbd> Amber portal</span>
+                </div>
+              <div class="menu-controls"><span><kbd class="blue-portal">Q</kbd> Blue portal</span><span><kbd class="amber-portal">E</kbd> Amber portal</span>
               </div>
               <button type="button" class="play-menu">Find Ceci and Ebo <kbd aria-hidden="true">↵</kbd></button>
             </footer>
@@ -275,11 +274,12 @@
           <div class="menu-panel race-panel">
             <div class="intro-content">
               <p class="mission"><strong>Dare to race Ceci's super cool new 2027 Corolla?</strong></p>
+              <p class="mission">Beat Ceci to Greenwood. Her Corolla accelerates faster than yours.</p>
               <p class="mission">Grab power-ups and watch out for traffic.<br>Good luck, you'll need it!</p>
             </div>
             <footer class="menu-footer">
-              <div class="menu-controls" aria-label="Driving controls"><span><kbd>WASD</kbd> Drive</span><span><kbd>Space</kbd> Drift</span><span><kbd>F</kbd> Use power</span></div>
-              <button type="button" class="play-menu">Start countdown <kbd aria-hidden="true">↵</kbd></button>
+              <div class="menu-controls" aria-label="Driving controls"><span><kbd>WASD</kbd> Steer</span><span><kbd>Space</kbd> Drift</span></div><div class="menu-controls"><span><kbd>F</kbd> Use power</span></div>
+              <button type="button" class="play-menu">Let’s gooooo! <kbd aria-hidden="true">↵</kbd></button>
             </footer>
           </div>
         </section>
@@ -289,15 +289,44 @@
             <div class="intro-content">
               <div class="gift-count"><b>Gifts to bring home</b><span>0 / 5</span></div>
               <div class="gift-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-              <p class="mission">Smush, you just escaped the apartment in a panic.</p>
-              <p class="mission">Better bring some gifts for Grayson to forgive you. The building's hallway is full of precious gifts.</p>
-              <p class="mission">Pick up 5 and use boxes and benches to hide from nosy neighbors.</p>
+              <p class="mission">Collect five gifts for Grayson and bring them home.</p>
+              <p class="mission">Hide under benches or crawl through boxes.</p>
             </div>
             <footer class="menu-footer">
-              <div class="menu-controls" aria-label="Smush controls"><span><kbd>↑ ↓ ← →</kbd> Steer</span><span><kbd>Space</kbd> Jump</span><span><kbd>F</kbd> Hide</span></div>
-              <button type="button" class="play-menu">Play as Smush <kbd aria-hidden="true">↵</kbd></button>
+              <div class="menu-controls" aria-label="Smush controls"><span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span></div><div class="menu-controls"><span><kbd>F</kbd> Pick up, hide or crawl</span></div>
+              <button type="button" class="play-menu">Let’s gooooo! <kbd aria-hidden="true">↵</kbd></button>
             </footer>
           </div>
+        </section>
+        <section class="intro-stage checkpoint" data-intro="checkpoint" hidden>
+          <header class="scene-title"><p class="chapter-number">Chapter 1</p><h2 id="intro-title-checkpoint">Ridiculous Night Vision</h2></header>
+          <div class="transition-panel">
+            <div class="hike-plan"><div><h3>Get to the parking lot before dark</h3><p>Find the fastest way there. Be smart!</p></div><div class="card-clock">Daylight left<strong>8:00</strong></div></div>
+            <footer class="menu-footer">
+              <div class="menu-controls"><span><kbd>WASD</kbd> Move</span><span><kbd>Mouse</kbd> Look</span><span><kbd>Space</kbd> Jump</span></div>
+              <div class="menu-controls"><span><kbd>F</kbd> Interact</span><span><kbd class="blue-portal">Q</kbd><kbd class="amber-portal">E</kbd> Place portals</span></div>
+              <button type="button" class="play-menu">Let’s gooooo! <kbd>↵</kbd></button>
+            </footer>
+          </div>
+        </section>
+        <section class="intro-stage" data-intro="event" hidden>
+          <div class="transition-panel">
+            <p id="event-kicker" class="chapter-number" hidden></p>
+            <div class="hike-plan"><div><h2 id="intro-title-event"></h2><p id="event-copy"></p></div>
+              <div id="event-clock" class="card-clock">Time left<strong></strong></div></div>
+            <div id="construction-stripe" hidden aria-hidden="true"></div>
+            <button type="button" class="play-menu"><span></span> <kbd>↵</kbd></button>
+          </div>
+        </section>
+      </dialog>
+      <dialog id="game-menu" aria-labelledby="game-menu-title">
+        <section class="transition-panel">
+          <p id="game-menu-chapter" class="chapter-number"></p>
+          <div class="hike-plan"><div><h2 id="game-menu-title"></h2><p id="menu-paused" hidden>Paused</p></div>
+            <div id="menu-time" class="card-clock" hidden>Time left<strong></strong></div></div>
+          <div id="help-groups"></div>
+          <div class="menu-choices"><button id="resume-game" type="button">Resume <kbd></kbd></button>
+            <button id="back-to-chapters" type="button">Back to chapters</button></div>
         </section>
       </dialog>
       <div id="eyelids" hidden></div>
@@ -325,12 +354,14 @@
           <span class="card-icon" aria-hidden="true"><i data-piece="hike"></i><i data-piece="race"></i><i data-piece="smush"></i></span>
           <output aria-label="Card pieces collected" aria-live="polite">0 / 3</output>
         </div>
+        <button id="help-game" type="button" aria-controls="game-menu" aria-pressed="false"><kbd>H</kbd> Help</button>
+        <button id="pause-game" type="button" aria-controls="game-menu" aria-pressed="false"><kbd>Esc</kbd> Pause</button>
         <button id="sound" type="button" aria-label="Music" aria-pressed="false" title="Toggle music">
+          <kbd>M</kbd><span id="sound-label">Music</span>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M13 17V4c1 3 4 3 6 5"/><ellipse cx="9.5" cy="18" rx="3.5" ry="2.6" fill="currentColor"/>
+            <path d="M11 5 6 9H3v6h3l5 4z"/><path class="speaker-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
             <path class="music-slash" d="m3 3 18 18"/>
           </svg>
-          <span id="sound-label">Music off</span>
         </button>
       </div>
     </main>
