@@ -6,8 +6,15 @@
     <meta name="theme-color" content="#15231f" />
     <link rel="icon" href="data:," />
     <title>Here We Go Again</title>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DATkwk3N.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-DeLyrEz9.css">
+    <script>
+      // A return opens its destination directly, including while the game assets load.
+      const route = new URLSearchParams(location.search);
+      if (route.get("menu") === "chapters") document.documentElement.dataset.menuReturn = "chapters";
+      else if (route.get("start") === "race" && history.state?.raceRetry === true)
+        document.documentElement.dataset.menuReturn = "race";
+    </script>
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BOhC5bjj.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-1EJRUeOc.css">
   </head>
   <body>
     <main>
