@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#15231f" />
     <link rel="icon" href="data:," />
     <title>Here We Go Again</title>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-Dfj90rIO.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-B4jVkABm.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BfCrnlvA.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BQR1ha-p.css">
   </head>
   <body>
     <main>
@@ -21,7 +21,7 @@
       <section id="cover" aria-label="Game menu">
         <div class="title-screen">
           <h1>Here We Go <span>Again</span></h1>
-          <div class="title-actions arcade-frame">
+          <div class="title-actions arcade-frame" data-menu-navigation>
             <button id="begin" class="primary-action" disabled>Preparing camp…</button>
             <button id="show-chapters" disabled>Chapters</button>
           </div>
@@ -49,7 +49,7 @@
         </section>
         <dialog id="unlock-dialog" class="arcade-frame" aria-labelledby="unlock-title">
           <header><small>Locked chapter</small><h2 id="unlock-title"></h2></header>
-          <form id="chapter-password-form">
+          <form id="chapter-password-form" data-menu-navigation>
             <label for="chapter-password">Chapter password</label>
             <input id="chapter-password" type="text" placeholder="Enter password" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="password-error" required>
             <p id="password-error" role="alert" hidden>That password doesn’t match this chapter.</p>
@@ -133,7 +133,7 @@
             </div>
           </div>
         </div>
-        <aside id="smush-outcome" class="smush-card" hidden role="dialog" aria-labelledby="smush-result">
+        <aside id="smush-outcome" data-menu-navigation class="smush-card" hidden role="dialog" aria-labelledby="smush-result">
           <div><h2 id="smush-result"></h2><p id="smush-ending"></p></div><button id="smush-retry" type="button">Try again</button>
         </aside>
       </section>
@@ -213,7 +213,7 @@
           <span class="wreck-stripes" aria-hidden="true"></span>
           <div><span class="wreck-classification">Did not finish</span><strong>Wagon totaled</strong></div>
         </aside>
-        <section id="race-result" aria-labelledby="finish-title" hidden>
+        <section id="race-result" data-menu-navigation aria-labelledby="finish-title" hidden>
           <header><span class="finish-checks" aria-hidden="true"></span><span>My Taillights Say Hola</span></header>
           <h2 id="finish-title" aria-live="polite"></h2>
           <table aria-label="Finish order and race times">
@@ -250,7 +250,7 @@
           </div>
         </div>
       </section>
-      <dialog id="chapter-intro">
+      <dialog id="chapter-intro" data-menu-navigation>
         <section class="intro-stage hike" data-intro="hike" hidden>
           <header class="scene-title"><p class="chapter-number">Chapter 1</p><h2 id="intro-title-hike">Ridiculous Night Vision</h2></header>
           <div class="menu-panel note-paper">
@@ -319,7 +319,7 @@
           </div>
         </section>
       </dialog>
-      <dialog id="game-menu" aria-labelledby="game-menu-title">
+      <dialog id="game-menu" data-menu-navigation aria-labelledby="game-menu-title">
         <section class="transition-panel">
           <p id="game-menu-chapter" class="chapter-number"></p>
           <div class="hike-plan"><div><h2 id="game-menu-title"></h2><p id="menu-paused" hidden>Paused</p></div>
