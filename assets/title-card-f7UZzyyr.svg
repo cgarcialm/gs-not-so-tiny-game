@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 168 94">
+  <defs>
+    <linearGradient id="gold" x2=".8" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#fff0b2"/><stop offset=".62" stop-color="#f6cf76"/><stop offset="1" stop-color="#e1a243"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".7" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e44452"/><stop offset="1" stop-color="#a91940"/>
+    </linearGradient>
+    <g id="paper">
+      <rect x=".5" y=".5" width="140" height="68" rx="1" fill="url(#gold)" stroke="#7b4b2a"/>
+      <rect x="6" y="6" width="129" height="57" fill="none" stroke="#b88146"/>
+      <g fill="#4b261a" text-anchor="middle" font-family="Georgia, serif" font-weight="bold">
+        <text x="70.5" y="19" font-size="8.5" letter-spacing=".5">HAPPY ANNIVERSARY</text>
+        <text x="70.5" y="57" font-size="5.8" letter-spacing=".7">HERE WE GO AGAIN</text>
+      </g>
+      <path fill="url(#red)" d="M52 26h10v3h5v3h6v-3h5v-3h10v3h4v9h-4v3h-5v3h-5v3h-5v3h-5v-3h-5v-3h-5v-3h-5v-3h-5v-9h4z"/>
+    </g>
+    <clipPath id="left"><path d="M0 0h46l-3 10 5 14-4 13 6 13-7 12 5 7H0z"/></clipPath>
+    <clipPath id="middle"><path d="M46 0h45l-4 10 5 14-5 13 7 13-7 12 5 7H48l-5-7 7-12-6-13 4-13-5-14z"/></clipPath>
+    <clipPath id="right"><path d="M91 0h50v69H92l-5-7 7-12-7-13 5-13-5-14z"/></clipPath>
+    <g id="reverse">
+      <rect width="141" height="69" fill="#e6c68e"/>
+      <path d="M5 12H136M5 25H136M5 38H136M5 51H136M5 64H136" stroke="#a68059" opacity=".29" stroke-width=".7"/>
+    </g>
+    <g id="front-left" clip-path="url(#left)"><use href="#paper"/></g>
+    <g id="front-middle" clip-path="url(#middle)"><use href="#paper"/></g>
+    <g id="front-right" clip-path="url(#right)"><use href="#paper"/></g>
+    <g id="back-left" clip-path="url(#left)"><use href="#reverse"/></g>
+    <g id="back-middle" clip-path="url(#middle)"><use href="#reverse"/></g>
+    <g id="back-right" clip-path="url(#right)"><use href="#reverse"/></g>
+  </defs>
+  <g transform="translate(10 12) rotate(-7 70 35)">
+    <g transform="translate(-3 5) rotate(-5 23 35)"><use href="#front-left"/></g>
+    <g transform="translate(4 0)"><use href="#front-middle"/></g>
+    <g transform="translate(11 4) rotate(7 116 35)"><use href="#front-right"/></g>
+  </g>
+</svg>

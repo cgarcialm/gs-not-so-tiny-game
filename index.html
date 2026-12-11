@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#15231f" />
     <link rel="icon" href="data:," />
     <title>Here We Go Again</title>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BfCrnlvA.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BQR1ha-p.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-X-x38tZO.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-XWYU5fw7.css">
   </head>
   <body>
     <main>
@@ -20,12 +20,20 @@
       <div id="portal-passage" aria-hidden="true"></div>
       <section id="cover" aria-label="Game menu">
         <div class="title-screen">
-          <h1>Here We Go <span>Again</span></h1>
-          <div class="title-actions arcade-frame" data-menu-navigation>
-            <button id="begin" class="primary-action" disabled>Preparing camp…</button>
-            <button id="show-chapters" disabled>Chapters</button>
+          <audio id="title-paper-breeze" src="/gs-not-so-tiny-game/assets/paper-on-a-breeze-D1yXFPHZ.mp3" preload="auto"></audio>
+          <picture class="title-world">
+            <source media="(max-aspect-ratio: 27/16)" srcset="/gs-not-so-tiny-game/assets/miniature-tall-Df3dE_mP.webp">
+            <img src="/gs-not-so-tiny-game/assets/miniature-wide-Dg9yotod.webp" width="2560" height="1440" alt="" fetchpriority="high">
+          </picture>
+          <div class="title-menu">
+            <h1>Here We Go <span>Again</span></h1>
+            <div class="title-actions" data-menu-navigation>
+              <button id="begin" class="primary-action" disabled>Preparing camp…</button>
+              <button id="show-chapters" disabled>Chapters</button>
+            </div>
+            <p id="menu-error" role="alert" hidden></p>
+            <img class="title-card" src="/gs-not-so-tiny-game/assets/title-card-f7UZzyyr.svg" width="168" height="94" alt="Three torn pieces of a Happy Anniversary card">
           </div>
-          <p id="menu-error" role="alert" hidden></p>
           <details id="test-starts" hidden>
             <summary>Test a checkpoint</summary>
             <form id="checkpoint-start">
