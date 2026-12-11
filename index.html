@@ -13,8 +13,8 @@
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BegoqnkE.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-LWMS9BAE.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-CVmLSWrJ.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BHRhptE-.css">
   </head>
   <body>
     <main>
@@ -110,9 +110,9 @@
           <h2 id="trailmap-title">Good Luck Trail</h2>
           <div class="trail-map-plot">
             <canvas id="map-drawing" role="img" aria-label="Nearby trails centered on you"></canvas>
-            <span class="trail-north" aria-label="North"><span id="nearby-north">↑</span> N</span>
+            <span class="trail-north" role="img" aria-label="North"><span id="nearby-north" class="trail-needle" aria-hidden="true"></span> N</span>
           </div>
-          <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span>Trail</span></div>
+          <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span class="west-shore-key">West Shore</span><span class="side-trail-key">Other trails</span></div>
           <span id="note-password" hidden>Password: <b data-password-for="hike"></b></span>
           <div class="trail-map-actions">
             <button id="expand-trail-map" type="button" aria-controls="map-drawing" aria-expanded="false" aria-keyshortcuts="G"><kbd>G</kbd> Resize</button>
@@ -133,9 +133,9 @@
         </header>
         <div class="trail-map-plot">
           <canvas id="full-trail-chart" role="img" aria-label="North-up map of Good Luck Trail"></canvas>
-          <span class="trail-north" aria-label="North">↑ N</span>
+          <span class="trail-north" role="img" aria-label="North is up"><span class="trail-needle" aria-hidden="true"></span> North</span>
         </div>
-        <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span>Trail</span><span>Water</span><small>West shore · 3.2 km, shown at reduced scale</small></div>
+        <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span class="west-shore-key">West Shore</span><span class="side-trail-key">Other trails</span><span class="water-key">Water</span><small>West Shore · 3.2 km, shown at reduced scale</small></div>
       </dialog>
       <section id="smush-ui" hidden aria-label="Smush’s hallway">
         <p id="smush-password" class="scene-password arcade-frame" hidden>Password: <b data-password-for="smush"></b></p>
