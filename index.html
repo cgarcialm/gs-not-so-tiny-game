@@ -13,8 +13,8 @@
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BOhC5bjj.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-1EJRUeOc.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-4G328Z4t.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-LWMS9BAE.css">
   </head>
   <body>
     <main>
@@ -106,15 +106,18 @@
         </div>
       </section>
       <section id="field-hud" hidden aria-label="Hike map and conditions">
-        <aside id="trailmap" hidden>
-          <canvas
-            id="map-drawing"
-            width="360"
-            height="210"
-            aria-label="Trail map showing your location"
-          ></canvas
-          ><span id="map-caption"></span>
+        <aside id="trailmap" aria-labelledby="trailmap-title" hidden>
+          <h2 id="trailmap-title">Good Luck Trail</h2>
+          <div class="trail-map-plot">
+            <canvas id="map-drawing" role="img" aria-label="Nearby trails centered on you"></canvas>
+            <span class="trail-north" aria-label="North"><span id="nearby-north">↑</span> N</span>
+          </div>
+          <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span>Trail</span></div>
           <span id="note-password" hidden>Password: <b data-password-for="hike"></b></span>
+          <div class="trail-map-actions">
+            <button id="expand-trail-map" type="button" aria-controls="map-drawing" aria-expanded="false" aria-keyshortcuts="G"><kbd>G</kbd> Resize</button>
+            <button id="open-trail-map" type="button" aria-haspopup="dialog" aria-controls="trail-overview">Hold <kbd>G</kbd> Full map</button>
+          </div>
         </aside>
         <aside id="conditions" hidden>
           <span id="light-label">DAYLIGHT LEFT</span
@@ -123,6 +126,17 @@
           <label class="meter">Ebo’s energy <progress id="ebo-meter" max="100"></progress></label>
         </aside>
       </section>
+      <dialog id="trail-overview" aria-labelledby="trail-overview-title">
+        <header class="trail-map-heading">
+          <div><small>Hike paused</small><h2 id="trail-overview-title">Good Luck Trail</h2></div>
+          <button id="close-trail-map" type="button" aria-keyshortcuts="G"><kbd>G</kbd> Back to hike</button>
+        </header>
+        <div class="trail-map-plot">
+          <canvas id="full-trail-chart" role="img" aria-label="North-up map of Good Luck Trail"></canvas>
+          <span class="trail-north" aria-label="North">↑ N</span>
+        </div>
+        <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span>Trail</span><span>Water</span></div>
+      </dialog>
       <section id="smush-ui" hidden aria-label="Smush’s hallway">
         <p id="smush-password" class="scene-password arcade-frame" hidden>Password: <b data-password-for="smush"></b></p>
         <div id="smush-play">
@@ -269,7 +283,7 @@
       </section>
       <dialog id="chapter-intro" data-menu-navigation>
         <section class="intro-stage hike" data-intro="hike" hidden>
-          <header class="scene-title"><p class="chapter-number">Chapter 1</p><h2 id="intro-title-hike">Ridiculous Night Vision</h2></header>
+          <header class="scene-title"><p class="chapter-number">Chapter 1</p><h2 id="intro-title-hike">Good Luck Trail</h2></header>
           <div class="menu-panel note-paper">
             <div class="intro-content">
               <p class="note-body">Took Ebo with me to check the map. You were sleeping like a rock.<br>Come find us so we get home before it gets dark. There are coyotes in this area!!!</p>
@@ -316,7 +330,7 @@
           </div>
         </section>
         <section class="intro-stage checkpoint" data-intro="checkpoint" hidden>
-          <header class="scene-title"><p class="chapter-number">Chapter 1</p><h2 id="intro-title-checkpoint">Ridiculous Night Vision</h2></header>
+          <header class="scene-title"><p class="chapter-number">Chapter 1</p><h2 id="intro-title-checkpoint">Good Luck Trail</h2></header>
           <div class="transition-panel">
             <div class="hike-plan"><div><h3>Get to the parking lot before dark</h3><p>Find the fastest way there. Be smart!</p></div><div class="card-clock">Daylight left<strong>8:00</strong></div></div>
             <footer class="menu-footer">
