@@ -13,8 +13,8 @@
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BRqikrMq.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-ClsSmyl_.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DrYwzqn2.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-B-VQKKeJ.css">
   </head>
   <body>
     <main>
@@ -51,7 +51,7 @@
           </details>
         </div>
         <section id="chapter-select" aria-labelledby="chapters-title" hidden>
-          <header><div><h2 id="chapters-title">Chapters</h2><p>Find chapter passwords as you play.</p></div>
+          <header><div><h2 id="chapters-title">Chapters</h2><p>Find each password in its chapter briefing.</p></div>
             <button id="menu-back">← Main menu</button>
           </header>
           <div id="chapter-grid">
@@ -124,7 +124,6 @@
             <span class="trail-north" role="img" aria-label="North"><span id="nearby-north" class="trail-needle" aria-hidden="true"></span> N</span>
           </div>
           <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span class="west-shore-key">West Shore</span><span class="side-trail-key">Other trails</span></div>
-          <span id="note-password" hidden>Password: <b data-password-for="hike"></b></span>
           <div class="trail-map-actions">
             <button id="expand-trail-map" type="button" aria-controls="map-drawing" aria-expanded="false" aria-keyshortcuts="G"><kbd>G</kbd> Resize</button>
             <button id="open-trail-map" type="button" aria-haspopup="dialog" aria-controls="trail-overview">Hold <kbd>G</kbd> Full map</button>
@@ -149,7 +148,6 @@
         <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span class="west-shore-key">West Shore</span><span class="side-trail-key">Other trails</span><span class="water-key">Water</span><small>West Shore · 3.2 km, shown at reduced scale</small></div>
       </dialog>
       <section id="smush-ui" hidden aria-label="Smush’s hallway">
-        <p id="smush-password" class="scene-password arcade-frame" hidden>Password: <b data-password-for="smush"></b></p>
         <div id="smush-play">
           <div id="smush-sidebar">
             <header class="smush-inventory" aria-labelledby="smush-gifts-title">
@@ -171,7 +169,7 @@
             <div id="smush-neighbor-call" aria-hidden="true" hidden><span>kitty!</span><span>kitty!</span></div>
             <span id="smush-alert" role="status"></span>
             <div id="smush-help"><strong id="smush-status" role="status"></strong>
-              <div class="smush-keys"><span><kbd>↑ ↓ ← → / WASD</kbd> Steer</span> <span><kbd>F</kbd> Hide / interact</span> <span><kbd>Space</kbd> Jump</span></div>
+              <div class="smush-keys"><span><kbd>↑ ↓ ← → / WASD</kbd> Steer</span> <span><kbd>F</kbd> Interact</span> <span><kbd>Space</kbd> Jump</span></div>
             </div>
           </div>
         </div>
@@ -245,7 +243,6 @@
           <div class="pickup-caption" role="status" aria-atomic="true"><strong></strong><span></span><small class="pickup-use">Press <kbd>F</kbd> to use</small></div>
         </div>
         <div id="power-feedback" aria-hidden="true" hidden></div>
-        <p id="race-password" class="scene-password arcade-frame" hidden>Password: <b data-password-for="race"></b></p>
         <div id="race-start" hidden>
           <div class="start-lamps" aria-hidden="true"><i></i><i></i><i></i></div>
           <strong class="start-call" role="status"></strong>
@@ -312,42 +309,63 @@
           </div>
         </section>
         <section class="intro-stage race" data-intro="race" hidden>
-          <header class="scene-title"><p class="chapter-number">Chapter 2</p><h2 id="intro-title-race">My Taillights Say Hola</h2></header>
-          <div class="menu-panel race-panel">
-            <div class="intro-content">
-              <p class="mission"><strong>Dare to race Ceci's super cool new 2027 Corolla?</strong></p>
-              <p class="mission">Beat Ceci to Greenwood. Her Corolla accelerates faster than yours.</p>
-              <p class="mission">Grab power-ups and watch out for traffic.<br>Good luck, you'll need it!</p>
+          <div class="menu-panel briefing-card">
+            <header><p class="chapter-number">Chapter 2</p><h2 id="intro-title-race">My Taillights Say Hola</h2></header>
+            <div class="briefing-copy">
+              <h3>Race Ceci to Greenwood.</h3>
+              <p>Her 2027 super cool Corolla accelerates faster than your van.</p>
+              <p>Grab power-ups and dodge traffic.</p>
+              <p class="race-quip"><em>Good luck, you’ll need it!</em></p>
             </div>
             <footer class="menu-footer">
-              <div class="menu-controls" aria-label="Driving controls"><span><kbd>WASD</kbd> Steer</span><span><kbd>Space</kbd> Drift</span></div><div class="menu-controls"><span><kbd>F</kbd> Use power</span></div>
+              <div class="menu-controls" aria-label="Controls">
+                <span><kbd>WASD</kbd> Steer</span>
+                <span><kbd>Space</kbd> Drift</span>
+                <span><kbd>F</kbd> Use power</span>
+              </div>
               <button type="button" class="play-menu">Let’s gooooo! <kbd aria-hidden="true">↵</kbd></button>
+              <div class="password-ticket">Password<b data-password-for="race"></b></div>
             </footer>
           </div>
         </section>
         <section class="intro-stage smush" data-intro="smush" hidden>
-          <header class="scene-title"><p class="chapter-number">Chapter 3</p><h2 id="intro-title-smush">Smush on the Loose</h2></header>
-          <div class="menu-panel gift-panel">
-            <div class="intro-content">
-              <div class="gift-count"><b>Gifts to bring home</b><span>0 / 5</span></div>
-              <div class="gift-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-              <p class="mission">Collect five gifts for Grayson and bring them home.</p>
-              <p class="mission">Hide under benches or crawl through boxes.</p>
+          <div class="menu-panel briefing-card">
+            <header><p class="chapter-number">Chapter 3</p><h2 id="intro-title-smush">Smush on the Loose</h2></header>
+            <div class="briefing-copy">
+              <h3>Collect five gifts for Grayson and bring them home.</h3>
+              <div class="briefing-gifts">Gifts to bring home <span class="gift-slots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> <b>0 / 5</b></div>
+              <p>Hide under benches or crawl through boxes.</p>
             </div>
             <footer class="menu-footer">
-              <div class="menu-controls" aria-label="Smush controls"><span><kbd>WASD</kbd> Move</span><span><kbd>Space</kbd> Jump</span></div><div class="menu-controls"><span><kbd>F</kbd> Pick up, hide or crawl</span></div>
+              <div class="menu-controls" aria-label="Controls">
+                <span><kbd>WASD</kbd> Move</span>
+                <span><kbd>Space</kbd> Jump</span>
+                <span><kbd>F</kbd> Hide or crawl</span>
+              </div>
               <button type="button" class="play-menu">Let’s gooooo! <kbd aria-hidden="true">↵</kbd></button>
+              <div class="password-ticket">Password<b data-password-for="smush"></b></div>
             </footer>
           </div>
         </section>
         <section class="intro-stage checkpoint" data-intro="checkpoint" hidden>
-          <header class="scene-title"><p class="chapter-number">Chapter 1</p><h2 id="intro-title-checkpoint">Good Luck Trail</h2></header>
-          <div class="transition-panel">
-            <div class="hike-plan"><div><h3>Get to the parking lot before dark</h3><p>Find the fastest way there. Be smart!</p></div><div class="card-clock">Daylight left<strong>8:00</strong></div></div>
+          <div class="menu-panel briefing-card">
+            <header><p class="chapter-number">Chapter 1</p><h2 id="intro-title-checkpoint">Good Luck Trail</h2></header>
+            <div class="briefing-copy">
+              <div class="hike-plan">
+                <div><h3>Get to the parking lot before dark.</h3><p>Find the fastest way there. <em>Be smart!</em></p></div>
+                <div class="card-clock">Daylight left<strong>8:00</strong></div>
+              </div>
+            </div>
             <footer class="menu-footer">
-              <div class="menu-controls"><span><kbd>WASD</kbd> Move</span><span><kbd>Mouse</kbd> Look</span><span><kbd>Space</kbd> Jump</span></div>
-              <div class="menu-controls"><span><kbd>F</kbd> Interact</span><span><kbd class="blue-portal">Q</kbd><kbd class="amber-portal">E</kbd> Place portals</span></div>
-              <button type="button" class="play-menu">Let’s gooooo! <kbd>↵</kbd></button>
+              <div class="menu-controls" aria-label="Controls">
+                <span><kbd>WASD</kbd> Move</span>
+                <span><kbd>Mouse</kbd> Look</span>
+                <span><kbd>Space</kbd> Jump</span>
+                <span><kbd>F</kbd> Interact</span>
+                <span><kbd class="blue-portal">Q</kbd> <kbd class="amber-portal">E</kbd> Place portals</span>
+              </div>
+              <button type="button" class="play-menu">Let’s gooooo! <kbd aria-hidden="true">↵</kbd></button>
+              <div class="password-ticket">Password<b data-password-for="hike"></b></div>
             </footer>
           </div>
         </section>
