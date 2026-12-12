@@ -13,8 +13,8 @@
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BiXeeZwo.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-4CxMKsvD.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-C7oAUXiI.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BZTdKfgs.css">
   </head>
   <body>
     <main>
@@ -51,7 +51,7 @@
           </details>
         </div>
         <section id="chapter-select" aria-labelledby="chapters-title" hidden>
-          <header><div><h2 id="chapters-title">Chapters</h2><p>Find each password in its chapter briefing.</p></div>
+          <header><div><h2 id="chapters-title">Chapters</h2><p>Unlock chapters with passwords.</p></div>
             <button id="menu-back">← Main menu</button>
           </header>
           <div id="chapter-grid">
@@ -155,15 +155,14 @@
           <div id="smush-sidebar">
             <header class="smush-inventory" aria-labelledby="smush-gifts-title">
               <div class="smush-inventory-title">
-                <h2 id="smush-gifts-title">Gifts collected</h2>
+                <h2 id="smush-gifts-title" aria-live="polite">Bring Grayson five gifts</h2>
                 <output id="smush-count" aria-label="Gifts collected" aria-live="polite">0 / 5</output>
               </div>
               <ol id="smush-gift-slots" aria-label="Collected gifts in pickup order"></ol>
-              <strong id="smush-home-goal" role="status" hidden>Bring the gifts home · ↓ or S at the door</strong>
             </header>
             <div class="smush-map-space">
               <aside id="smush-maze" class="smush-card" aria-labelledby="smush-map-title">
-                <h2 id="smush-map-title">Kitty senses map:</h2>
+                <h2 id="smush-map-title">Kitty Senses</h2>
                 <canvas width="704" height="704" id="smush-plan" role="img" aria-label="Full maze with Smush, Grayson (G), Ceci (C), gifts, fish treats and home"></canvas>
               </aside>
             </div>
@@ -178,7 +177,12 @@
           </div>
         </div>
         <aside id="smush-outcome" data-menu-navigation class="smush-card" hidden role="dialog" aria-labelledby="smush-result">
-          <div><h2 id="smush-result"></h2><p id="smush-ending"></p></div><button id="smush-retry" type="button">Try again</button>
+          <span class="smush-outcome-label">Smush on the Loose</span>
+          <span id="smush-speaker" hidden></span>
+          <h2 id="smush-result"></h2>
+          <ul id="smush-ending-gifts" aria-label="Gifts Smush brought home" hidden></ul>
+          <p id="smush-ending" hidden>…and a spider!</p>
+          <button id="smush-retry" type="button"><kbd aria-hidden="true">↵</kbd> <span>Try again</span></button>
         </aside>
       </section>
       <section id="race-ui" hidden aria-label="My Taillights Say Hola">
