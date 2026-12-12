@@ -13,8 +13,8 @@
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BqW5vmLA.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-j-et0c_h.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BiXeeZwo.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-4CxMKsvD.css">
   </head>
   <body>
     <main>
@@ -55,6 +55,8 @@
             <button id="menu-back">← Main menu</button>
           </header>
           <div id="chapter-grid">
+            <span id="chapter-boot-shadow" aria-hidden="true"></span>
+            <span id="chapter-grayson" aria-hidden="true"></span>
             <article class="chapter-card chapter-finale" id="chapter-finale" data-unlocked="false" aria-label="Final card, locked">
               <span class="chapter-art" aria-hidden="true"></span>
               <span class="chapter-lock" aria-hidden="true"><i></i></span>
@@ -100,6 +102,9 @@
             <b>Ceci</b> <span id="camp-line"></span>
             <small id="camp-dialogue-next" hidden><kbd>Enter</kbd> <span id="camp-dialogue-action">Continue</span></small>
           </div>
+          <div id="hike-caption" role="status" hidden><b>Ceci</b> <span id="hike-line"></span></div>
+          <div id="hike-portal-hint" class="hike-feedback" role="status"></div>
+          <div id="hike-progress" class="hike-feedback" role="status"></div>
           <div id="prompt" role="status"></div>
           <div class="bearing" id="landmark-bearing" aria-label="Direction to next landmark" hidden>
             <span id="arrow">↑</span><span id="landmark"></span><b id="distance"></b>
@@ -132,8 +137,6 @@
         <aside id="conditions" hidden>
           <span id="light-label">DAYLIGHT LEFT</span
           ><strong id="light-time"></strong>
-          <label class="meter">Ceci’s mood <progress id="ceci-meter" max="100"></progress></label>
-          <label class="meter">Ebo’s energy <progress id="ebo-meter" max="100"></progress></label>
         </aside>
       </section>
       <dialog id="trail-overview" aria-labelledby="trail-overview-title">
@@ -179,8 +182,8 @@
         </aside>
       </section>
       <section id="race-ui" hidden aria-label="My Taillights Say Hola">
-        <div id="race-condition" role="meter" aria-label="SHGNWGN health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
-          <div class="health-label"><b>SHGNWGN health</b><span class="health-condition"><span class="health-warning" aria-hidden="true">!</span><span id="wagon-status"></span></span></div>
+        <div id="race-condition" role="meter" aria-label="Van health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div class="health-label"><b>Van health</b><span class="health-condition"><span class="health-warning" aria-hidden="true">!</span><span id="wagon-status"></span></span></div>
           <div class="health-track" aria-hidden="true"><i></i><span class="health-loss"></span><span class="health-gain"></span></div>
         </div>
         <aside class="race-instruments" aria-label="GPS guidance">
@@ -203,7 +206,7 @@
             <div id="race-draft" hidden>Drafting</div>
           </div>
           <aside class="race-map-panel" aria-label="Turn-by-turn map">
-            <canvas id="race-map" width="720" height="432" aria-label="Driving route to home, with the Shaggin’ Waggon pointing up"></canvas>
+            <canvas id="race-map" width="720" height="432" aria-label="Driving route to home, with the van pointing up"></canvas>
             <strong id="race-distance"></strong>
           </aside>
         </div>
@@ -223,7 +226,6 @@
               <g class="course-dot ceci-dot"><path/><circle r="7"/><text>C</text></g>
               <g class="course-dot grayson-dot"><path/><circle r="7"/><text>G</text></g>
             </svg>
-            <p id="finish-hint" role="status" hidden></p>
           </aside>
           <aside id="race-power" aria-label="Race power" hidden>
             <div class="power-emblem" aria-hidden="true"><svg viewBox="0 0 64 64"><use id="power-icon"/></svg><kbd class="power-key">F</kbd></div>
@@ -248,22 +250,23 @@
           <div class="start-lamps" aria-hidden="true"><i></i><i></i><i></i></div>
           <strong class="start-call" role="status"></strong>
         </div>
-        <div id="race-message" role="status"></div>
-        <aside id="wreck-verdict" role="status" hidden>
-          <span class="wreck-stripes" aria-hidden="true"></span>
-          <div><span class="wreck-classification">Did not finish</span><strong>Wagon totaled</strong></div>
+        <aside id="race-home-objective" hidden>
+          <span>Chapter 2 / My Taillights Say Hola</span>
+          <h2 aria-live="polite"></h2>
         </aside>
+        <div id="race-home-prompt" role="status" hidden><kbd>F</kbd> <span></span></div>
+        <div id="race-message" role="status"></div>
         <section id="race-result" data-menu-navigation aria-labelledby="finish-title" hidden>
-          <header><span class="finish-checks" aria-hidden="true"></span><span>My Taillights Say Hola</span></header>
+          <header><span>My Taillights Say Hola</span></header>
           <h2 id="finish-title" aria-live="polite"></h2>
           <table aria-label="Finish order and race times">
             <thead><tr><th scope="col">Place</th><th scope="col">Driver</th><th scope="col">Time</th></tr></thead>
             <tbody></tbody>
           </table>
           <p id="finish-gap"></p>
-          <blockquote></blockquote>
+          <blockquote><b>Ceci</b> <span></span></blockquote>
           <div class="menu-actions">
-            <button type="button" id="finish-continue"><kbd>Enter</kbd> <span>Step outside</span></button>
+            <button type="button" id="finish-continue"><kbd aria-hidden="true">↵</kbd> <span>Step outside</span></button>
           </div>
         </section>
         <div id="race-controls">
@@ -286,7 +289,7 @@
             <span><kbd data-action="handbrake">Space</kbd><b>Drift</b></span>
           </div>
           <div id="walking-controls" class="key-strip" aria-label="Walking controls" hidden>
-            <span><kbd>WASD</kbd> Walk</span><span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span><span id="home-interact" hidden><kbd>F</kbd> <span id="home-interact-label">Interact</span></span>
+            <span><kbd>WASD</kbd> Walk</span><span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span>
           </div>
         </div>
       </section>
@@ -295,9 +298,8 @@
           <header class="scene-title"><p class="chapter-number">Chapter 1</p><h2 id="intro-title-hike">Good Luck Trail</h2></header>
           <div class="menu-panel note-paper">
             <div class="intro-content">
-              <p class="note-body">Took Ebo with me to check the map. You were sleeping like a rock.<br>Come find us so we get home before it gets dark. There are coyotes in this area!!!</p>
+              <p class="note-body">Took Ebo with me to check the map. You were sleeping like a rock.<br>I shared my location. Come find us so we get home before it gets dark. There are coyotes in this area!!!</p>
               <p class="note-from">Love you, C.</p>
-              <p class="note-action">Follow Ceci’s pin on the map.</p>
             </div>
             <footer class="menu-footer">
               <div class="menu-controls" aria-label="Hike controls">
@@ -313,10 +315,10 @@
           <div class="menu-panel briefing-card">
             <header><p class="chapter-number">Chapter 2</p><h2 id="intro-title-race">My Taillights Say Hola</h2></header>
             <div class="briefing-copy">
-              <h3>Race Ceci to Greenwood.</h3>
+              <h3>Race Ceci home.</h3>
               <p>Her 2027 super cool Corolla accelerates faster than your van.</p>
               <p>Grab power-ups and dodge traffic.</p>
-              <p class="race-quip"><em>Good luck, you’ll need it!</em></p>
+              <p class="race-quip"><em>Good luck ;)</em></p>
             </div>
             <footer class="menu-footer">
               <div class="menu-controls" aria-label="Controls">
@@ -353,7 +355,7 @@
             <header><p class="chapter-number">Chapter 1</p><h2 id="intro-title-checkpoint">Good Luck Trail</h2></header>
             <div class="briefing-copy">
               <div class="hike-plan">
-                <div><h3>Get to the parking lot before dark.</h3><p>Find the fastest way there. <em>Be smart!</em></p></div>
+                <h3>Get to the parking lot before dark</h3>
                 <div class="card-clock">Daylight left<strong>8:00</strong></div>
               </div>
             </div>
@@ -370,7 +372,19 @@
             </footer>
           </div>
         </section>
-        <section class="intro-stage" data-intro="event" hidden>
+        <section class="intro-stage nightfall" data-intro="nightfall" tabindex="-1" hidden>
+          <div id="nightfall-message">
+            <small>Good Luck Trail / Nightfall</small>
+            <h2 id="intro-title-nightfall">You ran out of daylight.</h2>
+            <p>Reach the parking lot before dark.</p>
+          </div>
+          <div id="nightfall-black" aria-hidden="true"></div>
+          <video id="nightfall-film" playsinline preload="none" aria-label="Ebo follows two coyotes under the moon. The coyotes howl and Ebo answers."></video>
+        </section>
+        <section class="intro-stage nightfall-retry" data-intro="nightfall-retry" hidden>
+          <button type="button" class="play-menu"><span id="intro-title-nightfall-retry">Try again</span> <kbd aria-hidden="true">↵</kbd></button>
+        </section>
+        <section class="intro-stage" data-intro="event" tabindex="-1" hidden>
           <div class="transition-panel">
             <p id="event-kicker" class="chapter-number" hidden></p>
             <div class="hike-plan"><div><h2 id="intro-title-event"></h2><p id="event-copy"></p></div>
