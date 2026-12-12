@@ -13,8 +13,8 @@
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-C9DldzjT.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BHRhptE-.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BRqikrMq.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-ClsSmyl_.css">
   </head>
   <body>
     <main>
@@ -54,17 +54,28 @@
           <header><div><h2 id="chapters-title">Chapters</h2><p>Find chapter passwords as you play.</p></div>
             <button id="menu-back">← Main menu</button>
           </header>
-          <div id="chapter-grid"></div>
+          <div id="chapter-grid">
+            <article class="chapter-card chapter-finale" id="chapter-finale" data-unlocked="false" aria-label="Final card, locked">
+              <span class="chapter-art" aria-hidden="true"></span>
+              <span class="chapter-lock" aria-hidden="true"><i></i></span>
+              <span class="chapter-caption" hidden><small>The End</small><b>Not So Tiny World</b></span>
+              <span class="chapter-keepsake">
+                <span class="chapter-paper" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="chapter-total">0 / 3</span>
+              </span>
+            </article>
+          </div>
           <template id="chapter-card">
-            <button class="chapter-card arcade-frame" type="button">
-              <span class="chapter-art"></span><span class="chapter-lock"><i aria-hidden="true"></i><span></span></span>
-              <span class="chapter-caption"><small></small><b></b></span>
-              <span class="chapter-action" aria-hidden="true"><span></span><span>→</span></span>
+            <button class="chapter-card" type="button">
+              <span class="chapter-art" aria-hidden="true"></span>
+              <span class="chapter-lock" aria-hidden="true"><i></i></span>
+              <span class="chapter-caption"><small></small><b hidden></b></span>
+              <span class="chapter-piece" aria-hidden="true" hidden></span>
             </button>
           </template>
         </section>
         <dialog id="unlock-dialog" class="arcade-frame" aria-labelledby="unlock-title">
-          <header><small>Locked chapter</small><h2 id="unlock-title"></h2></header>
+          <header><small id="unlock-chapter"></small><h2 id="unlock-title">Enter password</h2></header>
           <form id="chapter-password-form" data-menu-navigation>
             <label for="chapter-password">Chapter password</label>
             <input id="chapter-password" type="text" placeholder="Enter password" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="password-error" required>
