@@ -13,8 +13,8 @@
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-D9yzKvbo.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-B-VQKKeJ.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BqW5vmLA.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-j-et0c_h.css">
   </head>
   <body>
     <main>
@@ -108,7 +108,7 @@
             <span id="walk-controls" class="key-group"><span><kbd>WASD</kbd> Move</span><span id="jump-hint" hidden><kbd>Space</kbd> Jump</span></span>
             <span id="swim-controls" class="key-group" hidden><span><kbd>WASD</kbd> Swim</span></span>
             <span id="canoe-controls" class="key-group" hidden><span><kbd>W</kbd> Forward</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake / reverse</span><span><kbd>Space</kbd> Swim</span></span>
-            <span><kbd>Mouse</kbd> Look</span>
+            <span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span>
             <span id="interact-hint" hidden><kbd>F</kbd> Interact</span>
             <span id="blue-hint" hidden><kbd>Q</kbd> Blue</span>
             <span id="amber-hint" hidden><kbd>E</kbd> Amber</span>
@@ -145,7 +145,7 @@
           <canvas id="full-trail-chart" role="img" aria-label="North-up map of Good Luck Trail"></canvas>
           <span class="trail-north" role="img" aria-label="North is up"><span class="trail-needle" aria-hidden="true"></span> North</span>
         </div>
-        <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span class="west-shore-key">West Shore</span><span class="side-trail-key">Other trails</span><span class="water-key">Water</span><small>West Shore · 4.9 km to parking</small></div>
+        <div class="trail-map-key"><span>You</span><span class="map-destination">Ceci</span><span class="west-shore-key">West Shore</span><span class="side-trail-key">Other trails</span><span class="water-key">Water</span><small>West Shore · 5.7 km to parking</small></div>
       </dialog>
       <section id="smush-ui" hidden aria-label="Smush’s hallway">
         <div id="smush-play">
@@ -156,6 +156,7 @@
                 <output id="smush-count" aria-label="Gifts collected" aria-live="polite">0 / 5</output>
               </div>
               <ol id="smush-gift-slots" aria-label="Collected gifts in pickup order"></ol>
+              <strong id="smush-home-goal" role="status" hidden>Bring the gifts home · ↓ or S at the door</strong>
             </header>
             <div class="smush-map-space">
               <aside id="smush-maze" class="smush-card" aria-labelledby="smush-map-title">
@@ -285,7 +286,7 @@
             <span><kbd data-action="handbrake">Space</kbd><b>Drift</b></span>
           </div>
           <div id="walking-controls" class="key-strip" aria-label="Walking controls" hidden>
-            <span><kbd>WASD</kbd> Walk</span><span><kbd>Mouse</kbd> Look</span><span id="home-interact" hidden><kbd>F</kbd> <span id="home-interact-label">Interact</span></span>
+            <span><kbd>WASD</kbd> Walk</span><span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span><span id="home-interact" hidden><kbd>F</kbd> <span id="home-interact-label">Interact</span></span>
           </div>
         </div>
       </section>
@@ -323,7 +324,7 @@
                 <span><kbd>Space</kbd> Drift</span>
                 <span><kbd>F</kbd> Use power</span>
               </div>
-              <button type="button" class="play-menu">Let’s gooooo! <kbd aria-hidden="true">↵</kbd></button>
+              <button type="button" class="play-menu">Start <kbd aria-hidden="true">↵</kbd></button>
               <div class="password-ticket">Password<b data-password-for="race"></b></div>
             </footer>
           </div>
@@ -342,7 +343,7 @@
                 <span><kbd>Space</kbd> Jump</span>
                 <span><kbd>F</kbd> Hide or crawl</span>
               </div>
-              <button type="button" class="play-menu">Let’s gooooo! <kbd aria-hidden="true">↵</kbd></button>
+              <button type="button" class="play-menu">Start <kbd aria-hidden="true">↵</kbd></button>
               <div class="password-ticket">Password<b data-password-for="smush"></b></div>
             </footer>
           </div>
@@ -359,12 +360,12 @@
             <footer class="menu-footer">
               <div class="menu-controls" aria-label="Controls">
                 <span><kbd>WASD</kbd> Move</span>
-                <span><kbd>Mouse</kbd> Look</span>
+                <span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span>
                 <span><kbd>Space</kbd> Jump</span>
                 <span><kbd>F</kbd> Interact</span>
                 <span><kbd class="blue-portal">Q</kbd> <kbd class="amber-portal">E</kbd> Place portals</span>
               </div>
-              <button type="button" class="play-menu">Let’s gooooo! <kbd aria-hidden="true">↵</kbd></button>
+              <button type="button" class="play-menu">Start <kbd aria-hidden="true">↵</kbd></button>
               <div class="password-ticket">Password<b data-password-for="hike"></b></div>
             </footer>
           </div>
