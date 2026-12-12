@@ -12,11 +12,24 @@
       if (route.get("menu") === "chapters") document.documentElement.dataset.menuReturn = "chapters";
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
+      else if (!route.has("start")) document.documentElement.dataset.welcome = "";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-C7oAUXiI.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BZTdKfgs.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DsQkoMu0.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-CN05K3xF.css">
   </head>
   <body>
+    <section id="welcome" aria-labelledby="welcome-title">
+      <div class="welcome-terminal">
+        <h1 id="welcome-title">welcome to Not So Tiny Game.</h1>
+        <p>volume up.</p>
+        <p>MacBook Air + Chrome.</p>
+        <p>if it works elsewhere, act surprised. ;)</p>
+        <button id="welcome-continue" type="button">
+          <span aria-hidden="true">&gt;</span>
+          <span><span class="welcome-command">continue</span><span class="welcome-cursor" aria-hidden="true">_</span></span>
+        </button>
+      </div>
+    </section>
     <main>
       <canvas
         id="world"
@@ -27,7 +40,7 @@
       <div id="portal-passage" aria-hidden="true"></div>
       <section id="cover" aria-label="Game menu">
         <div class="title-screen">
-          <audio id="title-paper-breeze" src="/gs-not-so-tiny-game/assets/paper-on-a-breeze-D1yXFPHZ.mp3" preload="auto"></audio>
+          <audio id="title-paper-breeze" src="/gs-not-so-tiny-game/assets/paper-on-a-breeze-B47OV2t1.mp3" preload="auto"></audio>
           <picture class="title-world">
             <source media="(max-aspect-ratio: 27/16)" srcset="/gs-not-so-tiny-game/assets/miniature-tall-BbFeCBDZ.webp">
             <img src="/gs-not-so-tiny-game/assets/miniature-wide-hqvPfbbF.webp" width="2560" height="1440" alt="" fetchpriority="high">
@@ -57,7 +70,7 @@
           <div id="chapter-grid">
             <span id="chapter-boot-shadow" aria-hidden="true"></span>
             <span id="chapter-grayson" aria-hidden="true"></span>
-            <article class="chapter-card chapter-finale" id="chapter-finale" data-unlocked="false" aria-label="Final card, locked">
+            <button class="chapter-card chapter-finale" id="chapter-finale" type="button" data-unlocked="false" aria-label="Final card, locked" disabled>
               <span class="chapter-art" aria-hidden="true"></span>
               <span class="chapter-lock" aria-hidden="true"><i></i></span>
               <span class="chapter-caption" hidden><small>The End</small><b>Not So Tiny World</b></span>
@@ -65,7 +78,7 @@
                 <span class="chapter-paper" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="chapter-total">0 / 3</span>
               </span>
-            </article>
+            </button>
           </div>
           <template id="chapter-card">
             <button class="chapter-card" type="button">
@@ -87,6 +100,11 @@
           </form>
         </dialog>
       </section>
+      <div id="finale-entry" hidden>
+        <canvas aria-hidden="true"></canvas>
+        <p id="finale-entry-status" role="status" hidden></p>
+        <button id="finale-entry-back" type="button" hidden>← Back to chapters</button>
+      </div>
       <section id="hud" hidden>
         <div class="chapter" id="exploration-objective" hidden>
           <small id="place"></small>
@@ -393,7 +411,6 @@
             <p id="event-kicker" class="chapter-number" hidden></p>
             <div class="hike-plan"><div><h2 id="intro-title-event"></h2><p id="event-copy"></p></div>
               <div id="event-clock" class="card-clock">Time left<strong></strong></div></div>
-            <div id="construction-stripe" hidden aria-hidden="true"></div>
             <button type="button" class="play-menu"><span></span> <kbd>↵</kbd></button>
           </div>
         </section>
