@@ -10,12 +10,14 @@
       // A return opens its destination directly, including while the game assets load.
       const route = new URLSearchParams(location.search);
       if (route.get("menu") === "chapters") document.documentElement.dataset.menuReturn = "chapters";
+      else if (route.has("start") && route.get("start") === history.state?.restartChapter)
+        document.documentElement.dataset.menuReturn = route.get("start");
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-hrwJFyGh.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-D4wJV_V4.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-CITuX1bn.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-w6_NKuHw.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
@@ -50,7 +52,7 @@
           <div class="title-menu">
             <h1>Here We Go <span>Again</span></h1>
             <div class="title-actions" data-menu-navigation>
-              <button id="begin" class="primary-action" disabled>Preparing camp…</button>
+              <button id="begin" class="primary-action" disabled>Loading...</button>
               <button id="show-chapters" disabled>Chapters</button>
             </div>
             <p id="menu-error" role="alert" hidden></p>
@@ -422,8 +424,12 @@
           <div class="hike-plan"><div><h2 id="game-menu-title"></h2><p id="menu-paused" hidden>Paused</p></div>
             <div id="menu-time" class="card-clock" hidden>Time left<strong></strong></div></div>
           <div id="help-groups"></div>
-          <div class="menu-choices"><button id="resume-game" type="button">Resume <kbd></kbd></button>
+          <div class="menu-choices" id="game-menu-actions"><button id="resume-game" type="button">Resume <kbd></kbd></button>
             <button id="back-to-chapters" type="button">Back to chapters</button></div>
+          <div class="menu-choices" id="restart-actions" hidden>
+            <button id="cancel-restart" type="button">Cancel</button>
+            <button id="confirm-restart" type="button">Restart</button>
+          </div>
         </section>
       </dialog>
       <div id="eyelids" hidden></div>
@@ -456,7 +462,18 @@
           <output aria-label="Card pieces collected" aria-live="polite">0 / 3</output>
         </div>
         <button id="help-game" type="button" aria-controls="game-menu" aria-pressed="false"><kbd>H</kbd> Help</button>
-        <button id="pause-game" type="button" aria-controls="game-menu" aria-pressed="false"><kbd>Esc</kbd> Pause</button>
+        <button id="restart-game" type="button" aria-label="Restart" title="Restart (R)" aria-haspopup="dialog" aria-controls="game-menu" aria-keyshortcuts="R">
+          <kbd aria-hidden="true">R</kbd>
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 13a7 7 0 1 0 7-7h-2m3-3-3 3 3 3"/>
+          </svg>
+        </button>
+        <button id="pause-game" type="button" aria-label="Pause" title="Pause (Esc)" aria-controls="game-menu" aria-keyshortcuts="Escape" aria-pressed="false">
+          <kbd aria-hidden="true">Esc</kbd>
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+        </button>
         <button id="sound" type="button" aria-label="Music" aria-pressed="false" title="Toggle music">
           <kbd>M</kbd><span id="sound-label">Music</span>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
