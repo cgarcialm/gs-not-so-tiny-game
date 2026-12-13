@@ -17,8 +17,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DjAnq18C.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-D_hkD8MG.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-D5cgIWkM.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BwOCufid.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
@@ -239,9 +239,20 @@
         <div class="race-upper-left">
           <aside id="race-overview" aria-label="Race standings and full course">
             <div class="standings-row">
-              <strong id="race-position" aria-live="polite"><span></span><sup></sup></strong>
+              <strong id="race-position" class="race-place" aria-live="polite"><span></span><sup></sup></strong>
               <div class="race-timing">
-                <div id="race-clock" role="timer" aria-label="Grayson’s race time"><span>Time</span> <b>0:00.00</b></div>
+                <div id="race-clock" role="timer" aria-label="Grayson’s race time">
+                  <svg class="finish-stopwatch" viewBox="0 0 32 32" aria-hidden="true">
+                    <path d="M13 3h6m-3 0v4m8 3 2-2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+                    <circle cx="16" cy="18" r="11" fill="#142035" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="16" cy="18" r="7.5" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1" stroke-dasharray="1 4.9"/>
+                    <path class="finish-stopwatch-hand" d="M16 18v-6" stroke="currentColor" stroke-linecap="round" stroke-width="2"/>
+                    <circle cx="16" cy="18" r="1.5" fill="currentColor"/>
+                  </svg>
+                  <span class="race-clock-live-label">Time</span>
+                  <span class="race-clock-final-label">Final</span>
+                  <b>0:00.00</b>
+                </div>
                 <span id="race-gap"></span>
               </div>
             </div>
@@ -282,6 +293,13 @@
         </aside>
         <div id="race-home-prompt" role="status" hidden><kbd>F</kbd> <span></span></div>
         <div id="race-message" role="status"></div>
+        <div id="race-win-celebration" role="status" hidden>
+          <div class="race-win-effects" aria-hidden="true">
+            <span class="race-win-streak"></span><span class="race-win-streak"></span>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="race-win-rank"><b class="race-place" data-place="1" aria-label="First place"><span aria-hidden="true">1</span><sup aria-hidden="true">st</sup></b></div>
+        </div>
         <section id="race-result" data-menu-navigation aria-labelledby="finish-title" hidden>
           <header><span>My Taillights Say Hola</span></header>
           <h2 id="finish-title" aria-live="polite"></h2>
