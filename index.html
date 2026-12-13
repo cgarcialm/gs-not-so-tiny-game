@@ -17,8 +17,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DLimt3lf.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-Yt2I6JlD.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-CNBNs32S.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-5InbMSGs.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
@@ -177,15 +177,24 @@
           <div id="smush-sidebar">
             <header class="smush-inventory" aria-labelledby="smush-gifts-title">
               <div class="smush-inventory-title">
-                <h2 id="smush-gifts-title" aria-live="polite">Bring Grayson five gifts</h2>
+                <h2 id="smush-gifts-title">Gifts</h2>
                 <output id="smush-count" aria-label="Gifts collected" aria-live="polite">0 / 5</output>
               </div>
               <ol id="smush-gift-slots" aria-label="Collected gifts in pickup order"></ol>
             </header>
+            <section id="smush-instruction" class="smush-card" aria-label="Current objective" aria-live="polite" hidden></section>
             <div class="smush-map-space">
-              <aside id="smush-maze" class="smush-card" aria-labelledby="smush-map-title">
-                <h2 id="smush-map-title">Kitty Senses</h2>
-                <canvas width="704" height="704" id="smush-plan" role="img" aria-label="Full maze with Smush, Grayson (G), Ceci (C), gifts, fish treats and home"></canvas>
+              <aside class="smush-map-panel" aria-labelledby="smush-map-title">
+                <div class="smush-map-heading">
+                  <h2 id="smush-map-title">Kitty Senses</h2>
+                  <span id="smush-catnip-label" role="status" hidden>High on catnip</span>
+                  <span id="smush-catnip-timer" aria-hidden="true" hidden></span>
+                </div>
+                <div id="smush-maze" class="smush-card">
+                  <div class="smush-map-crop">
+                    <canvas width="704" height="704" id="smush-plan" role="img" aria-label="Full maze with Smush, Grayson (G), Ceci (C), gifts, speed treats and home"></canvas>
+                  </div>
+                </div>
               </aside>
             </div>
           </div>
