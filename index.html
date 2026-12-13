@@ -7,16 +7,17 @@
     <link rel="icon" href="data:," />
     <title>Here We Go Again</title>
     <script>
-      // A return opens its destination directly, including while the game assets load.
+      // Direct entries hide the title while the game assets load.
       const route = new URLSearchParams(location.search);
       if (route.get("menu") === "chapters") document.documentElement.dataset.menuReturn = "chapters";
+      else if (route.get("preview") === "finale") document.documentElement.dataset.menuReturn = "finale-preview";
       else if (route.has("start") && route.get("start") === history.state?.restartChapter)
         document.documentElement.dataset.menuReturn = route.get("start");
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DfgGyN7c.js"></script>
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-D9unuLi-.js"></script>
     <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-w6_NKuHw.css">
   </head>
   <body>
