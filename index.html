@@ -17,8 +17,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "waiting";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-Dn10Mz3u.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-CC2_2wsr.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DOfy4Jbu.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BsWM1UTf.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
@@ -28,13 +28,17 @@
         <p class="welcome-line"><span>tested only on a MacBook Air with Chrome :)</span></p>
         <p class="welcome-line"><span>close other apps and go full screen</span></p>
         <p class="welcome-line"><span>click the game to look around with your mouse</span></p>
-        <button id="welcome-continue" type="button">
+        <button id="welcome-continue" class="welcome-action" type="button">
           <span aria-hidden="true">&gt;</span>
           <span class="welcome-command">continue</span>
           <span class="welcome-cursor" aria-hidden="true">_</span>
         </button>
       </div>
-      <button id="welcome-typing-sound" type="button" hidden>Replay with sound</button>
+      <button id="welcome-typing-start" class="welcome-action" type="button" hidden>
+        <span aria-hidden="true">&gt;</span>
+        <span>click or press Enter</span>
+        <span class="welcome-cursor" aria-hidden="true">_</span>
+      </button>
     </section>
     <main>
       <canvas
