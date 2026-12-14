@@ -15,24 +15,26 @@
         document.documentElement.dataset.menuReturn = route.get("start");
       else if (route.get("start") === "race" && history.state?.raceRetry === true)
         document.documentElement.dataset.menuReturn = "race";
-      else if (!route.has("start")) document.documentElement.dataset.welcome = "";
+      else if (!route.has("start")) document.documentElement.dataset.welcome = "waiting";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-RAzHLiSb.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-arjv26mF.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-Dn10Mz3u.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-CC2_2wsr.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
       <div class="welcome-terminal">
-        <h1 id="welcome-title">welcome to Not So Tiny World.</h1>
-        <p>volume up.</p>
-        <p>MacBook Air + Chrome.</p>
-        <p>if it works elsewhere, act surprised. ;)</p>
+        <h1 id="welcome-title" class="welcome-line"><span>welcome to Not So Tiny World</span></h1>
+        <p class="welcome-line"><span>volume up</span></p>
+        <p class="welcome-line"><span>tested only on a MacBook Air with Chrome :)</span></p>
+        <p class="welcome-line"><span>close other apps and go full screen</span></p>
+        <p class="welcome-line"><span>click the game to look around with your mouse</span></p>
         <button id="welcome-continue" type="button">
           <span aria-hidden="true">&gt;</span>
           <span class="welcome-command">continue</span>
           <span class="welcome-cursor" aria-hidden="true">_</span>
         </button>
       </div>
+      <button id="welcome-typing-sound" type="button" hidden>Replay with sound</button>
     </section>
     <main>
       <canvas
