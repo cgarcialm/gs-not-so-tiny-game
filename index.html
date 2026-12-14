@@ -17,8 +17,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-sPgMYSxi.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-C40Kh-HY.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-b2YZ97jA.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-Ciq4uqGt.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
@@ -131,10 +131,11 @@
           <div class="bearing" id="landmark-bearing" aria-label="Direction to next landmark" hidden>
             <span id="arrow">↑</span><span id="landmark"></span><b id="distance"></b>
           </div>
+          <div id="hike-hearts" role="img" aria-label="10 of 10 hearts" hidden></div>
           <div class="controls key-strip" aria-label="Current controls">
-            <span id="walk-controls" class="key-group"><span><kbd>WASD</kbd> Move</span><span id="jump-hint" hidden><kbd>Space</kbd> Jump</span></span>
+            <span id="walk-controls" class="key-group"><span><kbd>WASD</kbd> Move</span><span id="jump-hint" hidden><kbd>Space</kbd> Jump</span><span id="hike-sprint-hint" hidden><kbd>Shift</kbd> Sprint</span></span>
             <span id="swim-controls" class="key-group" hidden><span><kbd>WASD</kbd> Swim</span></span>
-            <span id="canoe-controls" class="key-group" hidden><span><kbd>W</kbd> Forward</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake / reverse</span><span><kbd>Space</kbd> Swim</span></span>
+            <span id="canoe-controls" class="key-group" hidden><span><kbd>W</kbd> Forward</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake / reverse</span><span><kbd>Space</kbd> Swim</span><span id="hike-paddle-hint" hidden><kbd>Shift</kbd> Paddle faster</span></span>
             <span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span>
             <span id="interact-hint" hidden><kbd>F</kbd> Interact</span>
             <span id="blue-hint" hidden><kbd class="blue-portal">Q</kbd> Blue</span>
@@ -419,7 +420,7 @@
                 <span><kbd>F</kbd> Interact</span>
                 <span><kbd class="blue-portal">Q</kbd> <kbd class="amber-portal">E</kbd> Place portals</span>
               </div>
-              <button type="button" class="play-menu">Start <kbd aria-hidden="true">↵</kbd></button>
+              <button type="button" class="play-menu hike-action">Start <kbd aria-hidden="true">↵</kbd></button>
               <div class="password-ticket">Password<b data-password-for="hike"></b></div>
             </footer>
           </div>
@@ -433,15 +434,26 @@
           <div id="nightfall-black" aria-hidden="true"></div>
           <video id="nightfall-film" playsinline preload="none" aria-label="Ebo follows two coyotes under the moon. The coyotes howl and Ebo answers."></video>
         </section>
-        <section class="intro-stage nightfall-retry" data-intro="nightfall-retry" hidden>
-          <button type="button" class="play-menu"><span id="intro-title-nightfall-retry">Try again</span> <kbd aria-hidden="true">↵</kbd></button>
+        <section class="intro-stage hike-failure nightfall-retry" data-intro="nightfall-retry" hidden>
+          <div>
+            <h2 id="intro-title-nightfall-retry">Nightfall</h2>
+            <p>Grayson ran out of daylight</p>
+          </div>
+          <button type="button" class="play-menu hike-action">Try again</button>
+        </section>
+        <section class="intro-stage hike-failure hike-fall" data-intro="hike-fall" hidden>
+          <div>
+            <h2 id="intro-title-hike-fall">You died!</h2>
+            <p id="hike-fall-cause"></p>
+          </div>
+          <button type="button" class="play-menu hike-action">Respawn</button>
         </section>
         <section class="intro-stage" data-intro="event" tabindex="-1" hidden>
           <div class="transition-panel">
             <p id="event-kicker" class="chapter-number" hidden></p>
             <div class="hike-plan"><div><h2 id="intro-title-event"></h2><p id="event-copy"></p></div>
               <div id="event-clock" class="card-clock">Time left<strong></strong></div></div>
-            <button type="button" class="play-menu"><span></span> <kbd>↵</kbd></button>
+            <button type="button" class="play-menu hike-action"><span></span> <kbd>↵</kbd></button>
           </div>
         </section>
       </dialog>
