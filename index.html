@@ -19,8 +19,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "waiting";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DPFLe811.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-yMVcCSzK.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-B_UAgHnw.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-CP3zksZt.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
@@ -42,6 +42,7 @@
         <span class="welcome-cursor" aria-hidden="true">_</span>
       </button>
     </section>
+    <div id="opening-skip-hint" class="key-strip" hidden><span><kbd>Esc</kbd> Skip opening</span></div>
     <main>
       <canvas
         id="world"
@@ -76,7 +77,12 @@
           </details>
         </div>
         <section id="chapter-select" aria-labelledby="chapters-title" hidden>
-          <header><div><h2 id="chapters-title">Chapters</h2><p>Unlock Chapters 1–4 with passwords.</p></div>
+          <header>
+            <div>
+              <h2 id="chapters-title">Chapters</h2>
+              <p>Unlock Chapters 1–4 with passwords.</p>
+              <p class="chapter-key-hint"><kbd>WASD</kbd> or <kbd>Arrows</kbd> Browse · <kbd>Enter</kbd> Select · <kbd>Esc</kbd> Back</p>
+            </div>
             <button id="menu-back">← Main menu</button>
           </header>
           <div id="chapter-grid">
@@ -146,9 +152,9 @@
           </div>
           <div id="hike-hearts" role="img" aria-label="10 of 10 hearts" hidden></div>
           <div class="controls key-strip" aria-label="Current controls">
-            <span id="walk-controls" class="key-group"><span><kbd>WASD</kbd> Move</span><span id="jump-hint" hidden><kbd>Space</kbd> Jump</span><span id="hike-sprint-hint" hidden><kbd>Shift</kbd> Sprint</span></span>
-            <span id="swim-controls" class="key-group" hidden><span><kbd>WASD</kbd> Swim</span></span>
-            <span id="canoe-controls" class="key-group" hidden><span><kbd>W</kbd> Forward</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake / reverse</span><span><kbd>Space</kbd> Swim</span><span id="hike-paddle-hint" hidden><kbd>Shift</kbd> Paddle faster</span></span>
+            <span id="walk-controls" class="key-group"><span><kbd>WASD</kbd> Move</span><span id="jump-hint" hidden><kbd>Space</kbd> Jump</span><span><kbd>Shift</kbd> Sprint</span></span>
+            <span id="swim-controls" class="key-group" hidden><span><kbd>WASD</kbd> Swim</span><span><kbd>Shift</kbd> Swim faster</span></span>
+            <span id="canoe-controls" class="key-group" hidden><span><kbd>W</kbd> Forward</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd> Brake / reverse</span><span><kbd>Space</kbd> Get out to swim</span><span><kbd>Shift</kbd> Paddle faster</span></span>
             <span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span>
             <span id="interact-hint" hidden><kbd>F</kbd> Interact</span>
             <span id="blue-hint" hidden><kbd class="blue-portal">Q</kbd> Blue</span>
@@ -388,7 +394,9 @@
             </div>
             <footer class="menu-footer">
               <div class="menu-controls" aria-label="Controls">
-                <span><kbd>WASD</kbd> or <kbd>Arrows</kbd> Steer</span>
+                <span><kbd>W</kbd> or <kbd>↑</kbd> Accelerate</span>
+                <span><kbd>S</kbd> or <kbd>↓</kbd> Brake / reverse</span>
+                <span><kbd>A / D</kbd> or <kbd>← / →</kbd> Steer</span>
                 <span><kbd>Space</kbd> Drift</span>
                 <span><kbd>F</kbd> Use power</span>
               </div>
@@ -444,6 +452,11 @@
         <section class="intro-stage finale-note" data-intro="finale" hidden>
           <div class="transition-panel">
             <p id="intro-title-finale">Real life can be too stressful and frustrating, so I built us a <strong>not so tiny world</strong> where you can just chill and play not so risky games. Enjoy :)</p>
+            <div class="menu-controls" aria-label="Exploration controls">
+              <span><kbd>WASD</kbd> Move</span>
+              <span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span>
+              <span><kbd>F</kbd> Interact</span>
+            </div>
             <button type="button" class="play-menu">Continue <kbd aria-hidden="true">↵</kbd></button>
           </div>
         </section>
@@ -461,6 +474,7 @@
                 <span><kbd>WASD</kbd> Move</span>
                 <span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span>
                 <span><kbd>Space</kbd> Jump</span>
+                <span><kbd>Shift</kbd> Sprint</span>
                 <span><kbd>F</kbd> Interact</span>
                 <span><kbd class="blue-portal">Q</kbd> <kbd class="amber-portal">E</kbd> Place portals</span>
               </div>
@@ -533,6 +547,7 @@
             <p id="line"></p>
           </div>
           <div id="answers"></div>
+          <small id="reply-controls"><kbd>WASD</kbd> or <kbd>Arrows</kbd> Browse · <kbd>F</kbd> or <kbd>Enter</kbd> Reply</small>
         </div>
       </section>
       <figure id="photo" hidden>
