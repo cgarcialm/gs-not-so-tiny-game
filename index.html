@@ -10,6 +10,8 @@
       // Direct entries hide the title while the game assets load.
       const route = new URLSearchParams(location.search);
       if (route.get("menu") === "chapters") document.documentElement.dataset.menuReturn = "chapters";
+      else if (route.get("preview") === "spider" && ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname))
+        document.documentElement.dataset.menuReturn = "spider-preview";
       else if (route.get("preview") === "finale") document.documentElement.dataset.menuReturn = "finale-preview";
       else if (route.has("start") && route.get("start") === history.state?.restartChapter)
         document.documentElement.dataset.menuReturn = route.get("start");
@@ -17,8 +19,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "waiting";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BeUdq7js.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-zAWpwyhP.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-G5orZ0z9.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-yMVcCSzK.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
@@ -74,7 +76,7 @@
           </details>
         </div>
         <section id="chapter-select" aria-labelledby="chapters-title" hidden>
-          <header><div><h2 id="chapters-title">Chapters</h2><p>Unlock chapters with passwords.</p></div>
+          <header><div><h2 id="chapters-title">Chapters</h2><p>Unlock Chapters 1–4 with passwords.</p></div>
             <button id="menu-back">← Main menu</button>
           </header>
           <div id="chapter-grid">
@@ -86,7 +88,15 @@
               <span class="chapter-caption" hidden><small>The End</small><b>Not So Tiny World</b></span>
               <span class="chapter-keepsake">
                 <span class="chapter-paper" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="chapter-total">0 / 3</span>
+                <span class="chapter-progress" aria-hidden="true">
+                  <span class="chapter-total">0 / 3</span> +
+                  <span class="chapter-silk">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M3.5 21V3.5H21M3.5 3.5l8.8 16M3.5 3.5l16 8.8"/>
+                      <path d="M3.5 19.5Q7.2 16.6 11.3 17.7Q12.1 12.1 17.7 11.3Q16.6 7.2 19.5 3.5M3.5 12Q5.3 10.6 7.6 11Q8 8 11 7.6Q10.6 5.3 12 3.5"/>
+                    </svg>
+                  </span>
+                </span>
               </span>
             </button>
           </div>
@@ -403,6 +413,31 @@
               </div>
               <button type="button" class="play-menu">Start <kbd aria-hidden="true">↵</kbd></button>
               <div class="password-ticket">Password<b data-password-for="smush"></b></div>
+            </footer>
+          </div>
+        </section>
+        <section class="intro-stage spider" data-intro="spider" hidden>
+          <div class="menu-panel briefing-card">
+            <header><p class="chapter-number">Chapter 4</p><h2 id="intro-title-spider">Love at First Stomp</h2></header>
+            <div class="briefing-copy">
+              <h3>You’re the spider Smush brought home.</h3>
+              <p>Dodge Grayson’s boots and make him love you.</p>
+              <div class="sense-guide">
+                <h4>Spider senses</h4>
+                <p><svg viewBox="0 0 32 18" aria-hidden="true"><ellipse cx="16" cy="9" rx="14" ry="7"/><ellipse cx="16" cy="9" rx="8" ry="4"/></svg>Follow blue targets. Cast on green.</p>
+                <p><svg viewBox="0 0 32 18" aria-hidden="true"><path d="M1 10h6l3-5 4 11 4-14 4 10 3-5 2 3h4"/></svg>Ripples warn of a stomp.</p>
+                <p><svg viewBox="0 0 32 18" aria-hidden="true"><circle cx="16" cy="9" r="6.4"/><path d="M16 0v5m0 8v5M7 9h5m8 0h5"/></svg>When the ring turns red, get out of it!</p>
+              </div>
+            </div>
+            <footer class="menu-footer">
+              <div class="menu-controls" aria-label="Controls">
+                <span><kbd>WASD</kbd> Move</span>
+                <span><kbd>Space</kbd> Jump</span>
+                <span><kbd>J</kbd> Web</span>
+                <span><kbd>F</kbd> Tickle</span>
+              </div>
+              <button type="button" class="play-menu">Start <kbd aria-hidden="true">↵</kbd></button>
+              <div class="password-ticket">Password<b data-password-for="spider"></b></div>
             </footer>
           </div>
         </section>
