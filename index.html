@@ -19,8 +19,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "waiting";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BR1ES-nb.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-CzEJnfVv.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-5CuN8Pzb.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-Cc_QQHi8.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
@@ -429,7 +429,7 @@
           <div class="menu-panel briefing-card">
             <header><p class="chapter-number">Chapter 4</p><h2 id="intro-title-spider">Love at First Stomp</h2></header>
             <div class="briefing-copy">
-              <h3>You’re the spider Smush brought home.</h3>
+              <h3>You are Cute, Smush’s little surprise.</h3>
               <p>Dodge Grayson’s boots and make him love you.</p>
               <div class="sense-guide">
                 <h4>Spider senses</h4>
@@ -450,14 +450,16 @@
             </footer>
           </div>
         </section>
+        <section class="intro-stage spider" data-intro="spider-retry" hidden>
+          <div class="transition-panel">
+            <p class="chapter-number">Love at First Stomp</p>
+            <h2 id="intro-title-spider-retry">Out of lives</h2>
+            <button type="button" class="play-menu">Retry <kbd aria-hidden="true">↵</kbd></button>
+          </div>
+        </section>
         <section class="intro-stage finale-note" data-intro="finale" hidden>
           <div class="transition-panel">
             <p id="intro-title-finale">Real life can be too stressful and frustrating, so I built us a <strong>not so tiny world</strong> where you can just chill and play not so risky games. Enjoy :)</p>
-            <div class="menu-controls" aria-label="Exploration controls">
-              <span><kbd>WASD</kbd> Move</span>
-              <span><kbd>Mouse</kbd> or <kbd>Arrows</kbd> Look</span>
-              <span><kbd>F</kbd> Interact</span>
-            </div>
             <button type="button" class="play-menu">Continue <kbd aria-hidden="true">↵</kbd></button>
           </div>
         </section>
