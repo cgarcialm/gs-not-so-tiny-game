@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#15231f" />
-    <link rel="icon" href="data:," />
-    <title>Here We Go Again</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="/gs-not-so-tiny-game/not-so-tiny-world-icon.png" />
+    <title>Not So Tiny World</title>
     <script>
       // Direct entries hide the title while the game assets load.
       const route = new URLSearchParams(location.search);
@@ -19,8 +19,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "waiting";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-DVt-A4sa.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-CP3zksZt.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BR1ES-nb.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-CzEJnfVv.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" tabindex="-1">
@@ -42,12 +42,11 @@
         <span class="welcome-cursor" aria-hidden="true">_</span>
       </button>
     </section>
-    <div id="opening-skip-hint" class="key-strip" hidden><span><kbd>Esc</kbd> Skip opening</span></div>
     <main>
       <canvas
         id="world"
         tabindex="0"
-        aria-label="Here We Go Again game view"
+        aria-label="Not So Tiny World game view"
       ></canvas>
       <div class="vignette"></div>
       <div id="portal-passage" aria-hidden="true"></div>
@@ -60,7 +59,9 @@
           </picture>
           <canvas class="title-stars" aria-hidden="true"></canvas>
           <div class="title-menu">
-            <h1>Here We Go <span>Again</span></h1>
+            <h1 class="title-logo">
+              <img src="/gs-not-so-tiny-game/assets/not-so-tiny-world-logo-D_ZtfN8q.jpg" width="768" height="432" alt="Not So Tiny World">
+            </h1>
             <div class="title-actions" data-menu-navigation>
               <button id="begin" class="primary-action" data-loading disabled><span><span aria-hidden="true">&gt; </span>Loading<span class="welcome-cursor" aria-hidden="true">_</span></span></button>
               <button id="show-chapters" disabled>Chapters</button>
@@ -428,7 +429,7 @@
           <div class="menu-panel briefing-card">
             <header><p class="chapter-number">Chapter 4</p><h2 id="intro-title-spider">Love at First Stomp</h2></header>
             <div class="briefing-copy">
-              <h3>You are Cute, Smush’s little surprise.</h3>
+              <h3>You’re the spider Smush brought home.</h3>
               <p>Dodge Grayson’s boots and make him love you.</p>
               <div class="sense-guide">
                 <h4>Spider senses</h4>
