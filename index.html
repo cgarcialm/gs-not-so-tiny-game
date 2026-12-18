@@ -19,8 +19,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "waiting";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-BpexbTVT.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-CEkbAO4w.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-dkOrJsTK.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-Dib4DT75.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" aria-description="Press Enter to start the terminal." tabindex="-1">
@@ -584,7 +584,7 @@
             <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
           </svg>
         </button>
-        <button id="sound" type="button" aria-label="Music" aria-pressed="false" title="Toggle music">
+        <button id="sound" type="button" hidden aria-label="Music" aria-pressed="false" title="Toggle music">
           <kbd>M</kbd><span id="sound-label">Music</span>
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M11 5 6 9H3v6h3l5 4z"/><path class="speaker-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
@@ -593,6 +593,6 @@
         </button>
       </div>
     </main>
-    <audio id="music" src="/gs-not-so-tiny-game/skyline-echoes.mp3" preload="none" loop></audio>
+    <audio id="music" preload="none" loop></audio>
   </body>
 </html>
