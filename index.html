@@ -19,8 +19,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "waiting";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-CgSj3Bhx.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-DvRFTIgI.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-xEmDMyQ9.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-WXOuyfOh.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" aria-description="Press Enter to start the terminal." tabindex="-1">
@@ -122,6 +122,13 @@
             <p id="password-error" role="alert" hidden>That password doesn’t match this chapter.</p>
             <div><button class="primary-action" type="submit">Unlock chapter →</button>
               <button type="button" id="cancel-password">Cancel</button></div>
+          </form>
+        </dialog>
+        <dialog id="chapter-terminal" aria-label="Chapter terminal">
+          <form id="chapter-terminal-form">
+            <span aria-hidden="true">&gt;</span>
+            <input id="chapter-command" type="text" aria-label="Command" aria-describedby="chapter-command-error" maxlength="40" spellcheck="false" autocomplete="off" autocapitalize="none" autofocus>
+            <span id="chapter-command-error" role="status" hidden>Unknown command</span>
           </form>
         </dialog>
       </section>
