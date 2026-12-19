@@ -19,8 +19,8 @@
         document.documentElement.dataset.menuReturn = "race";
       else if (!route.has("start")) document.documentElement.dataset.welcome = "waiting";
     </script>
-    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-xEmDMyQ9.js"></script>
-    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-WXOuyfOh.css">
+    <script type="module" crossorigin src="/gs-not-so-tiny-game/assets/index-Uw2DYqF7.js"></script>
+    <link rel="stylesheet" crossorigin href="/gs-not-so-tiny-game/assets/index-BKi73_qa.css">
   </head>
   <body>
     <section id="welcome" aria-labelledby="welcome-title" aria-description="Press Enter to start the terminal." tabindex="-1">
@@ -597,13 +597,22 @@
             <rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>
           </svg>
         </button>
-        <button id="sound" type="button" hidden aria-label="Music" aria-pressed="false" title="Toggle music">
-          <kbd>M</kbd><span id="sound-label">Music</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5 6 9H3v6h3l5 4z"/><path class="speaker-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
-            <path class="music-slash" d="m3 3 18 18"/>
-          </svg>
-        </button>
+        <div id="music-controls" role="group" aria-label="Music controls" hidden>
+          <button id="sound" type="button" aria-label="Music" aria-pressed="false" aria-keyshortcuts="M" title="Toggle music">
+            <kbd aria-hidden="true">M</kbd>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 5 6 9H3v6h3l5 4z"/><path class="speaker-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+              <path class="music-slash" d="m3 3 18 18"/>
+            </svg>
+          </button>
+          <button id="music-volume-toggle" type="button" aria-label="Music volume" aria-expanded="false" aria-controls="music-level" aria-keyshortcuts="- = Shift+=" title="Music volume (− / +)">
+            <kbd aria-hidden="true">−</kbd><kbd aria-hidden="true">+</kbd>
+          </button>
+          <div id="music-level" hidden>
+            <input id="music-volume" type="range" min="0" max="100" step="1" value="50" aria-label="Music volume">
+            <output id="music-volume-value" for="music-volume" aria-hidden="true">50%</output>
+          </div>
+        </div>
       </div>
     </main>
     <audio id="music" preload="none" loop></audio>
